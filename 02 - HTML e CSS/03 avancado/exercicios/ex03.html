@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 03 Avançado — Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Cores do dashboard */
+    :root {
+      --bg-sidebar:    #1e2a3b;
+      --bg-main:       #f0f4f8;
+      --bg-card:       #ffffff;
+      --cor-primaria:  #4361ee;
+      --cor-verde:     #06d6a0;
+      --cor-vermelho:  #ef233c;
+      --cor-amarelo:   #ffd166;
+      --cor-texto:     #333;
+      --cor-fraco:     #888;
+      --sombra:        0 2px 12px rgba(0,0,0,.08);
+    }
+
+    /* === LAYOUT PRINCIPAL === */
+    /* .dashboard { } */
+
+    /* === SIDEBAR === */
+    /* .sidebar { } */
+    /* .sidebar-logo { } */
+    /* .sidebar-nav { } */
+    /* .nav-item { } */
+    /* .nav-item.ativo { } */
+    /* .nav-item:hover { } */
+
+    /* === ÁREA PRINCIPAL === */
+    /* .main-content { } */
+    /* .topbar { } */
+
+    /* === GRADE DE MÉTRICAS (KPI cards) === */
+    /* .metricas-grid { } */
+    /* .metrica-card { } */
+    /* .metrica-icon { } */
+    /* .metrica-valor { } */
+    /* .metrica-label { } */
+    /* .metrica-variacao { } */
+    /* .positivo { color: var(--cor-verde); } */
+    /* .negativo { color: var(--cor-vermelho); } */
+
+    /* === GRADE DE GRÁFICOS === */
+    /* .graficos-grid { } */
+    /* .grafico-card { } */
+
+    /* === BARRA DE PROGRESSO FAKE === */
+    /* .barra-container { } */
+    /* .barra-fill { } */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 03 (AVANÇADO) — Dashboard com CSS Grid Aninhado
+    Nível: Avançado
+    Tema: Grid aninhado, layout de dashboard, KPI cards,
+          barras de progresso, mistura de Grid e Flexbox
+    ============================================================
+
+    Crie um dashboard administrativo com layout profissional.
+    Combine Grid para o layout geral e Flexbox para componentes.
+
+    CONCEITO — Grid Aninhado:
+    ══════════════════════════
+    Você pode ter um Grid dentro de outro Grid!
+    - O layout geral (sidebar + main) é um Grid
+    - Dentro do main, os KPI cards são outro Grid
+    - Dentro dos cards, o conteúdo usa Flexbox
+
+    LAYOUT GERAL:
+    ┌────────────────────────────────────────────────────────┐
+    │ SIDEBAR (260px fixo)  │  MAIN CONTENT (flex: 1)       │
+    │                       │                               │
+    │  🏠 Dashboard  ←ativo │  TOPBAR (título + ações)      │
+    │  📊 Relatórios        ├───────────────────────────────┤
+    │  👥 Usuários          │  MÉTRICAS (Grid 4 colunas)    │
+    │  ⚙️ Config            │  ┌────┐ ┌────┐ ┌────┐ ┌────┐ │
+    │                       │  │KPI1│ │KPI2│ │KPI3│ │KPI4│ │
+    │  (fundo escuro)       │  └────┘ └────┘ └────┘ └────┘ │
+    │                       ├───────────────────────────────┤
+    │                       │  GRÁFICOS (Grid 2 colunas)    │
+    │                       │  ┌──────────────┬───────────┐ │
+    │                       │  │  Gráfico 1   │ Gráfico 2 │ │
+    │                       │  │  (barras CSS)│ (pizza CSS│ │
+    │                       │  └──────────────┴───────────┘ │
+    │                       ├───────────────────────────────┤
+    │                       │  TABELA RECENTE               │
+    └───────────────────────┴────────────────────────────────┘
+
+    HTML ESTRUTURA:
+    <div class="dashboard">
+
+      <aside class="sidebar">
+        <div class="sidebar-logo">📊 AdminPro</div>
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item ativo">🏠 Dashboard</a>
+          <a href="#" class="nav-item">📈 Relatórios</a>
+          <a href="#" class="nav-item">👥 Usuários</a>
+          <a href="#" class="nav-item">📦 Produtos</a>
+          <a href="#" class="nav-item">⚙️ Config</a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        
+        <div class="topbar">
+          <h1>Dashboard</h1>
+          <div>
+            <span>João Silva</span>
+            <button>+ Nova Entrada</button>
+          </div>
+        </div>
+
+        <!-- KPI CARDS -->
+        <section class="metricas-grid">
+          <div class="metrica-card">
+            <div class="metrica-icon" style="background: #e8f0fe">📈</div>
+            <div>
+              <div class="metrica-valor">R$ 84.520</div>
+              <div class="metrica-label">Receita Total</div>
+              <div class="metrica-variacao positivo">▲ +12,4% esse mês</div>
+            </div>
+          </div>
+          <!-- mais 3 cards: Pedidos, Clientes, Taxa Conversão -->
+        </section>
+
+        <!-- GRÁFICOS (fake, só com CSS/HTML) -->
+        <div class="graficos-grid">
+
+          <!-- Gráfico de barras fake -->
+          <div class="grafico-card">
+            <h3>Vendas por Mês</h3>
+            <div class="barras">
+              <div class="barra-item">
+                <div class="barra-container">
+                  <div class="barra-fill" style="width: 70%; background: var(--cor-primaria)"></div>
+                </div>
+                <span>Jan</span>
+              </div>
+              <!-- mais meses -->
+            </div>
+          </div>
+
+          <!-- Top categorias com barras de progresso -->
+          <div class="grafico-card">
+            <h3>Top Categorias</h3>
+            <div class="categorias">
+              <div class="categoria-item">
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px">
+                  <span>Eletrônicos</span>
+                  <span>42%</span>
+                </div>
+                <div class="barra-container">
+                  <div class="barra-fill" style="width: 42%; background: var(--cor-primaria)"></div>
+                </div>
+              </div>
+              <!-- mais categorias -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TABELA DE PEDIDOS RECENTES -->
+        <div class="grafico-card">
+          <h3>Pedidos Recentes</h3>
+          <table style="width:100%; border-collapse: collapse;">
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Cliente</th>
+                <th>Valor</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#1234</td>
+                <td>Ana Lima</td>
+                <td>R$ 299,00</td>
+                <td><span class="badge-verde">Entregue</span></td>
+              </tr>
+              <!-- mais linhas -->
+            </tbody>
+          </table>
+        </div>
+
+      </main>
+    </div>
+
+    CSS DETALHADO:
+
+    .dashboard:
+    - display: grid
+    - grid-template-columns: 260px 1fr
+    - min-height: 100vh
+
+    .sidebar:
+    - background: var(--bg-sidebar); color: white
+    - padding: 24px 0
+
+    .nav-item:
+    - display: block; padding: 12px 24px
+    - color: rgba(255,255,255,.7); text-decoration: none
+    - transition: background 0.2s, color 0.2s
+
+    .nav-item.ativo:
+    - background: rgba(255,255,255,.1); color: white
+    - border-left: 3px solid var(--cor-primaria)
+
+    .main-content:
+    - background: var(--bg-main); padding: 24px; overflow-y: auto
+
+    .topbar:
+    - display: flex; justify-content: space-between; align-items: center
+    - margin-bottom: 24px
+
+    .metricas-grid:
+    - display: grid
+    - grid-template-columns: repeat(4, 1fr)
+    - gap: 20px; margin-bottom: 24px
+
+    .metrica-card:
+    - background: var(--bg-card); border-radius: 12px
+    - padding: 20px; box-shadow: var(--sombra)
+    - display: flex; align-items: center; gap: 16px
+
+    .metrica-icon:
+    - width: 52px; height: 52px; border-radius: 12px
+    - display: flex; align-items: center; justify-content: center
+    - font-size: 1.4rem; flex-shrink: 0
+
+    .metrica-valor:
+    - font-size: 1.6rem; font-weight: 700; color: var(--cor-texto)
+
+    .graficos-grid:
+    - display: grid
+    - grid-template-columns: 1fr 1fr
+    - gap: 20px; margin-bottom: 24px
+
+    .grafico-card:
+    - background: var(--bg-card); border-radius: 12px
+    - padding: 24px; box-shadow: var(--sombra)
+    - margin-bottom: 20px (quando não está no graficos-grid)
+
+    .barra-container:
+    - background: #eee; border-radius: 999px; height: 8px; overflow: hidden
+
+    .barra-fill:
+    - height: 100%; border-radius: 999px
+    - transition: width 0.8s ease
+
+    TABELA:
+    thead tr: background: #f8f9fa; font-size .85rem; color: #666
+    td, th: padding: 12px 16px; text-align: left; border-bottom: 1px solid #eee
+
+    .badge-verde: background: #d4edda; color: #155724
+    .badge-amarelo: background: #fff3cd; color: #856404
+    .badge-vermelho: background: #f8d7da; color: #721c24
+    Todos os badges: padding: 4px 10px; border-radius: 999px; font-size: .8rem
+
+    💡 Os gráficos são FAKE (feitos com divs e largura em %). 
+       Em projetos reais, você usaria bibliotecas como Chart.js.
+       O objetivo aqui é praticar CSS Grid e componentes, não gráficos reais!
+    ============================================================
+  -->
+
+  <div class="dashboard">
+
+    <aside class="sidebar">
+      <!-- SEU CÓDIGO AQUI -->
+    </aside>
+
+    <main class="main-content">
+
+      <!-- TOPBAR -->
+      <!-- SEU CÓDIGO AQUI -->
+
+      <!-- MÉTRICAS KPI (4 cards) -->
+      <section class="metricas-grid">
+        <!-- SEU CÓDIGO AQUI — 4 metrica-card -->
+      </section>
+
+      <!-- GRÁFICOS (2 colunas) -->
+      <div class="graficos-grid">
+        <!-- SEU CÓDIGO AQUI — 2 grafico-card -->
+      </div>
+
+      <!-- TABELA PEDIDOS RECENTES -->
+      <div class="grafico-card">
+        <!-- SEU CÓDIGO AQUI -->
+      </div>
+
+    </main>
+  </div>
+
+</body>
+</html>

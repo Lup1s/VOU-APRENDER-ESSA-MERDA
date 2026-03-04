@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 01 Avançado — Grade de Fotos com CSS Grid</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      padding: 40px 20px;
+    }
+
+    h1 { color: white; text-align: center; margin-bottom: 8px; }
+    .subtitulo { color: #aaa; text-align: center; margin-bottom: 40px; }
+
+    /* === GRADE PRINCIPAL === */
+    /* .galeria-grid { } */
+
+    /* === ITEM NORMAL === */
+    /* .item { } */
+    /* .item img { } */
+    /* .item figcaption { } */
+
+    /* === ITEM DESTAQUE (ocupa 2 colunas e 2 linhas) === */
+    /* .item.destaque { } */
+
+    /* === ITEM LARGO (ocupa 2 colunas) === */
+    /* .item.largo { } */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 01 (AVANÇADO) — Grade de Fotos com CSS Grid
+    Nível: Avançado
+    Tema: display grid, grid-template-columns, fr, gap,
+          grid-column span, grid-row span, auto-fill, minmax
+    ============================================================
+
+    CSS GRID vs FLEXBOX — Qual a diferença?
+    ┌──────────────────────────────────────────────────────┐
+    │  FLEXBOX            │  CSS GRID                      │
+    │  Uma dimensão       │  Duas dimensões                │
+    │  (linha OU coluna)  │  (linhas E colunas ao mesmo    │
+    │                     │   tempo)                       │
+    │  Ideal para:        │  Ideal para:                   │
+    │  - Navbars          │  - Layouts de página           │
+    │  - Cards em linha   │  - Galerias com itens variados │
+    │  - Centralizar      │  - Dashboards                  │
+    │  - Componentes      │  - Qualquer grid 2D            │
+    └──────────────────────────────────────────────────────┘
+
+    CONCEITOS ESSENCIAIS:
+    ════════════════════
+
+    grid-template-columns: repeat(3, 1fr)
+    → Cria 3 colunas de tamanho igual (1fr cada)
+    → fr = "fração" do espaço disponível
+
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr))
+    → Cria quantas colunas couberem, com mínimo de 260px cada
+    → Responsivo SEM media queries!
+
+    grid-column: span 2
+    → Este item ocupa 2 colunas na grade
+
+    grid-row: span 2
+    → Este item ocupa 2 linhas na grade
+
+    EXERCÍCIO: Crie a grade abaixo
+    ════════════════════════════════
+    Crie uma galeria de 9 fotos com layout variado:
+
+    ┌──────────────────┬─────────┬─────────┐
+    │                  │  foto2  │  foto3  │
+    │  foto1 (GRANDE)  ├─────────┼─────────┤
+    │  (span 2 col/row)│  foto4  │  foto5  │
+    ├─────────┬────────┴─────────┬─────────┤
+    │  foto6  │   foto7 (LARGO)  │  foto8  │
+    ├─────────┴──────────────────┴─────────┤
+    │           foto9 (BANNER)             │
+    └──────────────────────────────────────┘
+
+    ESTRUTURA HTML:
+    <section class="galeria-grid">
+      <figure class="item destaque">
+        <img src="https://picsum.photos/seed/g01/800/600" alt="Foto destaque">
+        <figcaption>Foto Destaque</figcaption>
+      </figure>
+      <figure class="item">
+        <img src="https://picsum.photos/seed/g02/400/300" alt="Foto 2">
+        <figcaption>Foto 2</figcaption>
+      </figure>
+      ... (9 ao total, com classes: destaque, largo conforme o layout)
+    </section>
+
+    REQUISITOS CSS:
+
+    .galeria-grid:
+    - display: grid
+    - grid-template-columns: repeat(4, 1fr)  → 4 colunas iguais
+    - grid-template-rows: repeat(3, 280px)   → 3 linhas de 280px
+    - gap: 8px
+    - max-width: 1200px; margin: 0 auto
+
+    .item:
+    - overflow: hidden; border-radius: 4px; position: relative
+    - cursor: pointer
+
+    .item img:
+    - width: 100%; height: 100%; object-fit: cover; display: block
+    - transition: transform 0.4s ease
+    
+    .item:hover img:
+    - transform: scale(1.05)
+
+    .item figcaption:
+    - position: absolute; bottom: 0; left: 0; right: 0
+    - background: linear-gradient(transparent, rgba(0,0,0,.7))
+    - color: white; padding: 24px 16px 12px
+    - transform: translateY(100%)    ← escondido por padrão
+    - transition: transform 0.3s ease
+
+    .item:hover figcaption:
+    - transform: translateY(0)       ← aparece no hover
+
+    .item.destaque:
+    - grid-column: span 2            ← ocupa 2 colunas
+    - grid-row: span 2               ← ocupa 2 linhas
+
+    .item.largo:
+    - grid-column: span 2            ← ocupa 2 colunas (mas não 2 linhas)
+
+    💡 Dica: Use seeds diferentes no Picsum para variar as imagens:
+       https://picsum.photos/seed/g01/400/300
+       https://picsum.photos/seed/g02/400/300
+       Apenas mude o "g01", "g02", etc.
+    ============================================================
+  -->
+
+  <h1>🖼️ Galeria Grid</h1>
+  <p class="subtitulo">CSS Grid com itens de tamanhos diferentes</p>
+
+  <section class="galeria-grid">
+    <!-- SEU CÓDIGO AQUI — crie 9 figure.item seguindo o layout acima -->
+    <!-- Lembre: o primeiro recebe class="item destaque" -->
+  </section>
+
+</body>
+</html>

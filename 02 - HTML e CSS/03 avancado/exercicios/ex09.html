@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 09 Avançado — Dark Mode</title>
+  <style>
+    /* ═══════════════════════════════════════════════════
+       SISTEMA DE DARK MODE COM CSS VARIABLES
+       ═══════════════════════════════════════════════════ */
+
+    /* TEMA CLARO (padrão) */
+    :root {
+      /* Defina suas variáveis de tema claro aqui */
+      /* --cor-fundo: ; */
+      /* --cor-fundo-card: ; */
+      /* --cor-texto: ; */
+      /* --cor-texto-fraco: ; */
+      /* --cor-primaria: ; */
+      /* --cor-borda: ; */
+      /* --sombra: ; */
+    }
+
+    /* DARK MODE — VIA PREFERÊNCIA DO SISTEMA
+       prefers-color-scheme: dark detecta automaticamente
+       se o usuário tem o sistema em modo escuro!
+    */
+    /* @media (prefers-color-scheme: dark) {
+      :root {
+        Redefina as variáveis para o tema escuro
+      }
+    } */
+
+    /* DARK MODE — VIA data-theme (toggle manual com botão)
+       Isso sobrescreve a preferência do sistema!
+    */
+    /* [data-theme="dark"] {
+      Redefina as variáveis para o tema escuro
+    } */
+
+    /* [data-theme="light"] {
+      Redefina as variáveis para o tema claro
+      (força claro mesmo se o sistema estiver escuro)
+    } */
+
+    /* BASE */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      /* background: var(--cor-fundo); */
+      /* color: var(--cor-texto); */
+      /* transition: background-color 0.3s ease, color 0.3s ease; */
+      min-height: 100vh;
+    }
+
+    /* === NAVBAR === */
+    /* .navbar { } */
+    /* .logo { } */
+    /* .nav-links { } */
+    /* .btn-tema { }  ← botão de toggle */
+
+    /* === CONTEÚDO === */
+    /* .container { } */
+    /* .card { } */
+    /* .card h3 { } */
+    /* .card p { } */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 09 (AVANÇADO) — Dark Mode Completo
+    Nível: Avançado
+    Tema: prefers-color-scheme, CSS variables, data-theme,
+          transition suave, toggle com JavaScript
+    ============================================================
+
+    COMO O DARK MODE FUNCIONA:
+    ════════════════════════════
+    Existem DOIS caminhos para dark mode:
+
+    CAMINHO 1 — Automático (respeita o sistema):
+    @media (prefers-color-scheme: dark) {
+      :root { --cor-fundo: #1a1a2e; --cor-texto: #e0e0ff; }
+    }
+    → Ativa automaticamente quando o usuário tem dark mode no sistema
+    → Sem JavaScript necessário!
+    → Desvantagem: usuário não pode "forçar" um tema na sua página
+
+    CAMINHO 2 — Manual com data-theme (toggle):
+    [data-theme="dark"] { :root equivalente }
+    + JavaScript que adiciona/remove data-theme no <html>
+    → Usuário pode escolher independente do sistema
+    → Mais controle, mas precisa de JS
+
+    MELHOR ABORDAGEM — Combine os dois!
+    1. Detecte a preferência do sistema com JS na inicialização
+    2. Permita override manual com um botão
+    3. Salve a preferência do usuário no localStorage
+
+    ════════════════════════════════════════════════════
+    VALORES DE CORES SUGERIDOS:
+    ════════════════════════════════════════════════════
+
+    TEMA CLARO:                      TEMA ESCURO:
+    --cor-fundo:       #f8f9fa       --cor-fundo:       #0d1117
+    --cor-fundo-card:  #ffffff       --cor-fundo-card:  #161b22
+    --cor-texto:       #1a1a2e       --cor-texto:       #e6edf3
+    --cor-texto-fraco: #666666       --cor-texto-fraco: #8b949e
+    --cor-primaria:    #6c63ff       --cor-primaria:    #7c6fff
+    --cor-borda:       #e1e4e8       --cor-borda:       #30363d
+    --sombra:          0 2px 8px rgba(0,0,0,.08)
+                                     --sombra:          0 2px 8px rgba(0,0,0,.4)
+
+    ════════════════════════════════════════════════════
+    ESTRUTURA DA PÁGINA A CRIAR:
+    ════════════════════════════════════════════════════
+
+    NAVBAR:
+    <nav class="navbar">
+      <span class="logo">🌙 DarkMode Demo</span>
+      <div>
+        <a href="#" class="nav-link">Início</a>
+        <a href="#" class="nav-link">Artigos</a>
+        <a href="#" class="nav-link">Sobre</a>
+        <button class="btn-tema" id="btn-tema" aria-label="Alternar tema">
+          ☀️
+        </button>
+      </div>
+    </nav>
+
+    HERO:
+    <section class="hero">
+      <h1>Dark Mode com CSS Variables</h1>
+      <p>Clique no botão ☀️/🌙 para alternar os temas!</p>
+    </section>
+
+    GRID DE CARDS:
+    <section class="container">
+      <h2>Artigos Recentes</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-tag">Tutorial</div>
+          <h3>Como implementar dark mode</h3>
+          <p>Aprenda a criar um sistema de temas...</p>
+          <a href="#" class="card-link">Ler mais →</a>
+        </article>
+        <!-- 2 cards mais -->
+      </div>
+    </section>
+
+    DEMONSTRAÇÃO DE DETECÇÃO AUTOMÁTICA:
+    <section class="container">
+      <div class="info-sistema">
+        <h2>Preferência do Sistema Detectada:</h2>
+        <p id="preferencia-sistema">Verificando...</p>
+      </div>
+    </section>
+
+    ════════════════════════════════════════════════════
+    JAVASCRIPT COMPLETO (COPIE ESTE CÓDIGO):
+    ════════════════════════════════════════════════════
+    <script>
+      const html = document.documentElement;
+      const btn = document.getElementById('btn-tema');
+
+      // Detecta preferência do sistema
+      const prefereEscuro = window.matchMedia('(prefers-color-scheme: dark)');
+
+      // Verifica se há preferência salva no localStorage
+      const temaSalvo = localStorage.getItem('tema');
+
+      // Aplica o tema inicial
+      if (temaSalvo) {
+        html.setAttribute('data-theme', temaSalvo);
+      } else if (prefereEscuro.matches) {
+        html.setAttribute('data-theme', 'dark');
+      }
+
+      // Atualiza o ícone do botão
+      function atualizarBotao() {
+        const temaAtual = html.getAttribute('data-theme');
+        btn.textContent = temaAtual === 'dark' ? '☀️' : '🌙';
+        btn.setAttribute('aria-label',
+          temaAtual === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'
+        );
+      }
+
+      // Toggle ao clicar
+      btn.addEventListener('click', () => {
+        const atual = html.getAttribute('data-theme');
+        const novo = atual === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', novo);
+        localStorage.setItem('tema', novo); // salva preferência!
+        atualizarBotao();
+      });
+
+      // Escuta mudanças na preferência do sistema
+      prefereEscuro.addEventListener('change', (e) => {
+        if (!localStorage.getItem('tema')) { // respeita override manual
+          html.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+          atualizarBotao();
+        }
+      });
+
+      // Mostra a preferência do sistema na página
+      document.getElementById('preferencia-sistema').textContent =
+        prefereEscuro.matches
+          ? '🌙 Modo Escuro (dark mode ativo no sistema)'
+          : '☀️ Modo Claro (light mode ativo no sistema)';
+
+      atualizarBotao();
+    </script>
+
+    CHECKLIST DE CSS:
+    □ :root com todas as variáveis do tema claro
+    □ [data-theme="dark"] com as variáveis do tema escuro
+    □ @media (prefers-color-scheme: dark) com as mesmas variáveis
+    □ body com transition nas cores (0.3s ease)
+    □ Todos os elementos usando var() nas cores (nada fixo!)
+    □ .btn-tema estilizado (parece um toggle, não um botão padrão)
+    □ Navbar, hero, cards, footer usando as variáveis
+
+    💡 Dica: Para testar prefers-color-scheme no Chrome DevTools:
+       F12 → aba "Rendering" (pode precisar clicar em "More tools")
+       → "Emulate CSS media feature prefers-color-scheme"
+       → Troque entre dark e light para testar!
+    ============================================================
+  -->
+
+  <!-- SEU CÓDIGO AQUI -->
+
+  <script>
+    /* COLE O JAVASCRIPT ACIMA AQUI após criar o HTML */
+  </script>
+
+</body>
+</html>

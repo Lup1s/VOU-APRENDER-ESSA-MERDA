@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>EX03 — Cartão de Perfil</title>
+    <style>
+      /*
+        EXERCÍCIO 03 — Cartão de Perfil (Card)
+        ========================================
+        Objetivo: Praticar box model e flexbox.
+
+        TODO:
+        1. Centralize o .cartao na tela usando flexbox no body
+        2. Dê ao .cartao: fundo branco, padding, border-radius e box-shadow
+        3. Deixe a .foto circular usando border-radius: 50%
+        4. Centralize tudo dentro do .cartao com text-align
+        5. Estilize o .nome e a .profissao com cores e tamanhos diferentes
+        6. Estilize os .botao: cor de fundo, cor de texto, sem bordas, border-radius
+        7. DESAFIO: coloque os dois botões lado a lado com flexbox e gap
+        8. DESAFIO 2: adicione um efeito de escala nos botões ao passar o mouse
+           (transform: scale(1.05) no :hover + transition)
+      */
+
+      body {
+        min-height: 100vh;
+        background-color: #e8edf2;
+        /* TODO: adicione display flex, justify-content e align-items */
+      }
+
+      .cartao {
+        /* TODO: estilize o cartão aqui */
+        width: 300px;
+      }
+
+      .foto {
+        width: 100px;
+        height: 100px;
+        /* TODO: deixe circular */
+        background-color: #ccc; /* substitua por background-image com uma URL */
+      }
+
+      .nome {
+        /* TODO: estilize o nome */
+      }
+
+      .profissao {
+        /* TODO: estilize a profissão */
+      }
+
+      .botoes {
+        /* TODO: coloque os botões em linha com flexbox */
+      }
+
+      .botao {
+        /* TODO: estilize os botões */
+        padding: 10px 20px;
+        cursor: pointer;
+      }
+
+    </style>
+  </head>
+  <body>
+
+    <div class="cartao">
+      <img class="foto" src="https://i.pravatar.cc/100" alt="Foto de perfil" />
+      <h2 class="nome">Luiz Queiroz</h2>
+      <p class="profissao">Dev em formação 🚀</p>
+      <p>Apaixonado por tecnologia e aprendendo programação do zero.</p>
+      <div class="botoes">
+        <button class="botao">GitHub</button>
+        <button class="botao">LinkedIn</button>
+      </div>
+    </div>
+
+  </body>
+</html>

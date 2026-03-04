@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 09 — Lista de Tarefas com Pseudo-classes</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    h1 { margin-bottom: 8px; }
+    .subtitulo { color: #666; margin-bottom: 32px; }
+
+    /* ═══════════════════════════════════════════════════
+       SEÇÃO 1 — Lista de Tarefas com Checkboxes
+       ═══════════════════════════════════════════════════ */
+
+    /* .todo-list { }  ← lista sem bullet points */
+
+    /* .todo-item { }  ← cada item da lista */
+    /* .todo-item:hover { }  ← :hover */
+    /* .todo-item:first-child { }  ← primeiro item diferente */
+    /* .todo-item:last-child { }  ← último item diferente */
+    /* .todo-item:nth-child(3n) { }  ← de 3 em 3 tem cor diferente */
+
+    /* .todo-item label { }  ← texto ao lado do checkbox */
+
+    /* Quando o checkbox está marcado, o TEXTO ao lado fica riscado */
+    /* input[type="checkbox"]:checked + label { } */
+
+    /* ═══════════════════════════════════════════════════
+       SEÇÃO 2 — Botões com pseudo-classes de estado
+       ═══════════════════════════════════════════════════ */
+
+    /* .btn { } */
+    /* .btn:hover { } */
+    /* .btn:active { }  ← aparência ao clicar (pressionar) */
+    /* .btn:focus { }  ← ao receber foco pelo teclado (Tab) */
+
+    /* ═══════════════════════════════════════════════════
+       SEÇÃO 3 — Links com estados visuais
+       ═══════════════════════════════════════════════════ */
+
+    /* .links-demo a { } */
+    /* .links-demo a:link { }  ← não visitado */
+    /* .links-demo a:visited { }  ← já visitado */
+    /* .links-demo a:hover { } */
+    /* .links-demo a:active { }  ← no momento do clique */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 09 — Lista de Tarefas com Pseudo-classes e Estados
+    Nível: Intermediário
+    Tema: :hover, :first-child, :last-child, :nth-child(),
+          :checked, :not(), :link, :visited, :active, :focus
+    ============================================================
+
+    PARTE 1 — Lista de Tarefas interativa com checkboxes
+    ════════════════════════════════════════════════════
+
+    Crie uma lista de tarefas com 8 itens usando <ul> e <li>.
+    Cada item deve ter um <input type="checkbox"> e um <label>.
+
+    HTML de cada item:
+    <li class="todo-item">
+      <input type="checkbox" id="t1">
+      <label for="t1">Estudar HTML semântico</label>
+    </li>
+
+    ⚠️ IMPORTANTE: O id do input e o for do label devem ser iguais.
+       Isso faz o label clicar no checkbox ao ser clicado.
+
+    REGRAS CSS obrigatórias:
+
+    .todo-item:
+    - list-style: none
+    - padding: 14px 16px
+    - display: flex; align-items: center; gap: 12px
+    - border-bottom: 1px solid #e0e0e0
+    - transition: background 0.2s
+
+    .todo-item:hover:
+    - background-color levemente cinza  ← feedback visual ao passar o mouse
+
+    .todo-item:first-child:
+    - border-top: 3px solid #6c63ff  ← borda especial no primeiro
+
+    .todo-item:last-child:
+    - border-bottom: none  ← remove a borda do último
+
+    .todo-item:nth-child(3n):
+    - background: #f8f0ff  ← de 3 em 3 tem fundo levemente colorido
+      (itens 3, 6, 9...)
+
+    input[type="checkbox"]:checked + label:
+    - text-decoration: line-through  ← risca o texto quando marcado
+    - color: #aaa                    ← texto fica cinza
+    - ← O + significa "o label que vem LOGO APÓS o checkbox marcado"
+
+    PARTE 2 — Botões com estados de interação
+    ════════════════════════════════════════════
+
+    Crie 3 botões abaixo da lista:
+    - Um botão principal (Salvar)
+    - Um botão secundário (Cancelar)
+    - Um botão de perigo (Excluir Tudo)
+
+    HTML:
+    <div class="botoes">
+      <button class="btn btn-primario">💾 Salvar</button>
+      <button class="btn btn-secundario">✕ Cancelar</button>
+      <button class="btn btn-perigo">🗑️ Excluir Tudo</button>
+    </div>
+
+    CSS para os estados:
+    .btn:hover    → fundo mais escuro (escurecer 10%)
+    .btn:active   → transform: translateY(2px) + box-shadow menor
+                    (simula o botão sendo pressionado)
+    .btn:focus    → outline: 3px solid colorido (acessibilidade!)
+
+    PARTE 3 — Demonstração dos estados de links
+    ════════════════════════════════════════════
+
+    Crie uma seção com 3 links para demonstrar os estados:
+    - Um link nunca visitado (para uma URL que você nunca abriu)
+    - Um link já visitado (ex: https://google.com)
+    - Um link hover (passe o mouse)
+
+    HTML:
+    <div class="links-demo">
+      <a href="https://exemplo-nunca-visitado.com">Link não visitado</a>
+      <a href="https://google.com">Link visitado (Google)</a>
+      <a href="#">Link para testar hover</a>
+    </div>
+
+    CSS:
+    :link    → azul (padrão)
+    :visited → roxo (indica "já fui aqui")
+    :hover   → sublinhado + cor diferente
+    :active  → vermelho (no momento exato do clique)
+
+    RESULTADO ESPERADO:
+    ┌─────────────────────────────────────────┐
+    │ ☐ Estudar HTML semântico    ← hover: fundo cinza
+    │ ☐ Praticar Flexbox
+    │ ☐ Criar um projeto ← nth-child(3): fundo roxo claro
+    │ ☑ ~~Revisar seletores~~    ← checked: texto riscado
+    │ ☐ Fazer exercícios
+    │ ☐ Publicar no GitHub ← nth-child(6): fundo roxo claro
+    │ ☐ Estudar CSS Grid
+    │ ☐ Criar portfólio       ← last-child: sem borda inferior
+    ├─────────────────────────────────────────┤
+    │  [💾 Salvar] [✕ Cancelar] [🗑️ Excluir] │
+    │  (:active → pressiona)                  │
+    └─────────────────────────────────────────┘
+
+    💡 Dica: Marque alguns checkboxes para ver o efeito :checked!
+    💡 Dica: Use Tab no teclado para ver o efeito :focus nos botões.
+    ============================================================
+  -->
+
+  <div class="container">
+    <h1>✅ Lista de Tarefas</h1>
+    <p class="subtitulo">Demonstração de pseudo-classes CSS</p>
+
+    <!-- PARTE 1: Lista de tarefas -->
+    <div style="background: white; border-radius: 12px; overflow: hidden; 
+                box-shadow: 0 2px 8px rgba(0,0,0,.1); margin-bottom: 24px;">
+      <ul class="todo-list">
+        <!-- SEU CÓDIGO AQUI — crie 8 li.todo-item com checkbox e label -->
+      </ul>
+    </div>
+
+    <!-- PARTE 2: Botões -->
+    <div class="botoes">
+      <!-- SEU CÓDIGO AQUI — crie os 3 botões -->
+    </div>
+
+    <!-- PARTE 3: Estados de links -->
+    <div style="margin-top: 40px;">
+      <h2 style="margin-bottom: 12px; font-size: 1.1rem;">Estados de Links</h2>
+      <div class="links-demo" style="display: flex; gap: 24px; flex-wrap: wrap;">
+        <!-- SEU CÓDIGO AQUI — crie 3 links para demonstrar os estados -->
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

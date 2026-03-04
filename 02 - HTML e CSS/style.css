@@ -1,0 +1,106 @@
+/* =============================================
+   MINHA PRIMEIRA FOLHA DE ESTILOS
+   Aprenda alterando os valores aqui!
+   ============================================= */
+
+/* Reset básico — remove estilos padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corpo da página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ---- HEADER ---- */
+header {
+    background-color: #1e3a5f;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 1rem;
+    opacity: 0.85;
+}
+
+/* ---- CONTEÚDO PRINCIPAL ---- */
+main {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ---- SEÇÕES ---- */
+section {
+    background-color: white;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+section h2 {
+    font-size: 1.3rem;
+    color: #1e3a5f;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 8px;
+}
+
+section p {
+    font-size: 1rem;
+    color: #555;
+}
+
+/* ---- LISTAS ---- */
+ul {
+    list-style: none;         /* remove as bolinhas padrão */
+    padding: 0;
+}
+
+ul li {
+    padding: 6px 0;
+    font-size: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+ul li:last-child {
+    border-bottom: none;
+}
+
+/* ---- LINKS ---- */
+a {
+    color: #1e3a5f;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;   /* animação suave na cor */
+}
+
+a:hover {
+    color: #e84393;           /* muda de cor ao passar o mouse */
+    text-decoration: underline;
+}
+
+/* ---- FOOTER ---- */
+footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 0.9rem;
+    color: #999;
+    margin-top: 20px;
+}

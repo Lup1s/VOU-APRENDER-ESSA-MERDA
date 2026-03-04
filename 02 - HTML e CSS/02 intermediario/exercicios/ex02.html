@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 02 — Tabela de Ranking</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 40px 20px; }
+
+    h1 { text-align: center; margin-bottom: 32px; }
+
+    .container { max-width: 800px; margin: 0 auto; }
+
+    /* Complete os estilos da tabela: */
+    /* table { } */
+    /* thead tr { } */
+    /* th, td { } */
+    /* th { } */
+    /* tbody tr:nth-child(even) { } */
+    /* tbody tr:hover { } */
+    /* .primeiro-lugar { } */
+    /* tfoot td { } */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 02 — Tabela de Dados (Ranking)
+    Nível: Intermediário
+    Tema: table, thead, tbody, tfoot, tr, th, td,
+          colspan, :nth-child, :hover em tabelas
+    ============================================================
+
+    Crie uma tabela de CLASSIFICAÇÃO — pode ser de:
+    - Um campeonato esportivo fictício
+    - Um ranking de jogadores de um game
+    - Uma tabela de notas de uma turma
+    - Qualquer coisa que faça sentido em formato tabular
+
+    ESTRUTURA OBRIGATÓRIA DA TABELA:
+
+    Colunas: Pos. | Nome/Time | Pontos | Vitórias | Derrotas | Aproveitamento
+
+    <table>
+      <thead>
+        <tr>
+          <th>Pos.</th>
+          <th>...</th>   ← complete as colunas
+          ...
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="primeiro-lugar">  ← linha de destaque
+          <td>1</td>
+          ...
+        </tr>
+        ... (pelo menos 5 linhas mais, total 6+)
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="6">...</td>  ← mescla todas as colunas
+        </tr>
+      </tfoot>
+    </table>
+
+    REQUISITOS CSS (complete os comentários acima):
+    1. table: width 100%, border-collapse: collapse
+    2. th e td: border, padding 12px, text-align left
+    3. thead tr: background escuro (#333 ou similar), color: white
+    4. tbody tr:nth-child(even): background claro (zebra striping)
+    5. tbody tr:hover: background de destaque suave
+    6. .primeiro-lugar: cor ou ícone especial (ex: fundo dourado claro)
+    7. tfoot: fundo cinza, font-style: italic, text-align: center
+
+    RESULTADO ESPERADO:
+    ┌─────┬──────────┬────────┬────┬────┬───────┐
+    │ Pos.│ Nome     │ Pontos │ V  │ D  │  Apro │  ← thead escuro
+    ├─────┼──────────┼────────┼────┼────┼───────┤
+    │  1  │ Alice    │   45   │ 15 │  0 │ 100%  │  ← .primeiro-lugar
+    │  2  │ Bruno    │   38   │ 12 │  3 │  80%  │  ← branco
+    │  3  │ Carlos   │   30   │  9 │  6 │  60%  │  ← cinza (nth-child)
+    ...
+    ├─────┴──────────┴────────┴────┴────┴───────┤
+    │  Total de participantes: 6                 │  ← tfoot
+    └────────────────────────────────────────────┘
+
+    💡 Dica: colspan="6" na célula do tfoot faz ela ocupar 6 colunas.
+    Ajuste o número para o total de colunas da sua tabela.
+    ============================================================
+  -->
+
+  <div class="container">
+    <h1>🏆 Classificação</h1>
+
+    <!-- SEU CÓDIGO AQUI (a <table> completa) -->
+  </div>
+
+</body>
+</html>

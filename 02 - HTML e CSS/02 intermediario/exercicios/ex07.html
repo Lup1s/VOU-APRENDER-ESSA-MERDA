@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 07 — Galeria de Fotos</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #1a1a2e;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .subtitulo {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 40px;
+    }
+
+    /* === CONTAINER DA GALERIA === */
+    /* .galeria { } */
+
+    /* === CADA ITEM DA GALERIA (figure) === */
+    /* .galeria-item { }  ← position: relative + overflow: hidden */
+
+    /* === IMAGEM === */
+    /* .galeria-item img { }  ← 100% largura, object-fit: cover */
+
+    /* === OVERLAY QUE APARECE NO HOVER === */
+    /* .overlay { }  ← position: absolute, cobre tudo, começa invisible */
+    /* .galeria-item:hover .overlay { }  ← fica visível */
+
+    /* === TEXTO DENTRO DO OVERLAY === */
+    /* .overlay figcaption { }  ← texto branco, centralizado */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 07 — Galeria de Fotos com Overlay ao Hover
+    Nível: Intermediário
+    Tema: Flexbox, position absolute, overflow hidden,
+          opacity/visibility, transition, pseudo-classes
+    ============================================================
+
+    Crie uma GALERIA de 9 fotos em grade usando Flexbox.
+    Ao passar o mouse em uma foto, um overlay escuro deve aparecer
+    suavemente com o título da foto centralizado.
+
+    ESTRUTURA DE CADA ITEM:
+    <figure class="galeria-item">
+      <img src="https://picsum.photos/seed/g1/400/300" alt="Foto 1">
+      <figcaption class="overlay">
+        <span>Paisagem 1</span>
+      </figcaption>
+    </figure>
+
+    Use seeds diferentes para imagens diferentes:
+    seed/g1, seed/g2, seed/g3, seed/g4, seed/g5...
+
+    ESTRUTURA COMPLETA:
+    <section class="galeria">
+      <figure class="galeria-item">...</figure>
+      <figure class="galeria-item">...</figure>
+      ... (9 ao total)
+    </section>
+
+    REQUISITOS CSS:
+
+    .galeria:
+    - display: flex; flex-wrap: wrap; gap: 8px
+    - max-width: 1100px; margin: 0 auto
+
+    .galeria-item:
+    - flex: 1 1 calc(33.333% - 8px)  ← 3 colunas
+    - max-width: calc(33.333% - 8px)
+    - position: relative              ← ESSENCIAL para o overlay funcionar
+    - overflow: hidden                ← ESSENCIAL para cortar a imagem e o efeito
+    - cursor: pointer
+    - border-radius: 4px
+
+    .galeria-item img:
+    - width: 100%; height: 260px; display: block; object-fit: cover
+    - transition: transform 0.4s ease  ← zoom suave
+    - transform: scale(1)
+
+    .galeria-item:hover img:
+    - transform: scale(1.08)  ← leve zoom na imagem ao hover
+
+    .overlay:
+    - position: absolute        ← fica em cima da imagem
+    - inset: 0                  ← ou: top: 0; left: 0; right: 0; bottom: 0
+    - background: rgba(0, 0, 0, 0.6)
+    - display: flex; align-items: center; justify-content: center
+    - opacity: 0                ← começa invisível
+    - transition: opacity 0.3s ease
+
+    .galeria-item:hover .overlay:
+    - opacity: 1                ← aparece ao hover
+
+    .overlay span:
+    - color: white; font-size: 1.1rem; font-weight: bold
+    - text-align: center; padding: 10px
+
+    RESULTADO ESPERADO:
+    ┌──────────┐ ┌──────────┐ ┌──────────┐
+    │   foto   │ │   foto   │ │   foto   │
+    │          │ │          │ │ [HOVER]  │
+    └──────────┘ └──────────┘ │  Título  │
+    ┌──────────┐ ┌──────────┐ └──────────┘
+    │   foto   │ │   foto   │ ┌──────────┐
+    │          │ │          │ │   foto   │
+    └──────────┘ └──────────┘ └──────────┘
+    ┌──────────┐ ┌──────────┐ ┌──────────┐
+    │   foto   │ │   foto   │ │   foto   │
+    └──────────┘ └──────────┘ └──────────┘
+
+    💡 Dica: o segredo é position: relative no .galeria-item
+       e position: absolute com inset: 0 no .overlay.
+       Isso faz o overlay cobrir exatamente o tamanho do pai.
+    ============================================================
+  -->
+
+  <h1>🖼️ Galeria de Fotos</h1>
+  <p class="subtitulo">Passe o mouse sobre as fotos</p>
+
+  <section class="galeria">
+    <!-- SEU CÓDIGO AQUI — crie 9 figure.galeria-item seguindo a estrutura acima -->
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 04 Avançado — Responsividade com Media Queries</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ════════════════════════════════════════════════════════
+       ABORDAGEM MOBILE-FIRST
+       Escrevemos primeiro para CELULAR.
+       Depois usamos @media (min-width: X) para TELAS MAIORES.
+
+       Por que mobile-first?
+       - A maioria dos acessos hoje vem de celular
+       - É mais fácil adicionar complexidade do que remover
+       - Evita downloads desnecessários em dispositivos lentos
+
+       BREAKPOINTS COMUNS:
+       - 480px  → celular grande / landscape
+       - 768px  → tablet portrait
+       - 1024px → tablet landscape / laptop pequeno
+       - 1280px → desktop
+    ════════════════════════════════════════════════════════ */
+
+    /* === BASE MOBILE (sem media query) === */
+    body {
+      font-family: Arial, sans-serif;
+      /* Defina a cor de fundo e texto base */
+    }
+
+    /* .navbar { } */
+    /* .hamburger { }  ← visível no mobile */
+    /* .nav-links { }  ← escondido no mobile */
+
+    /* .hero { } */
+    /* .hero h1 { }  ← fonte menor no mobile */
+
+    /* .cards-grid { }  ← 1 coluna no mobile */
+    /* .card { } */
+
+    /* .footer-grid { }  ← 1 coluna no mobile */
+
+    /* === TABLET (768px+) === */
+    /* @media (min-width: 768px) { */
+    /*   .cards-grid { grid-template-columns: repeat(2, 1fr); } */
+    /*   .nav-links { display: flex; } */
+    /*   .hamburger { display: none; } */
+    /*   .hero h1 { font-size: 2.5rem; } */
+    /* } */
+
+    /* === DESKTOP (1024px+) === */
+    /* @media (min-width: 1024px) { */
+    /*   .cards-grid { grid-template-columns: repeat(3, 1fr); } */
+    /*   .hero { padding: 120px 40px; } */
+    /*   .footer-grid { grid-template-columns: repeat(4, 1fr); } */
+    /* } */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 04 (AVANÇADO) — Responsividade com Media Queries
+    Nível: Avançado
+    Tema: @media, min-width, mobile-first, viewport, breakpoints,
+          hamburger menu (CSS puro), adaptação de layout
+    ============================================================
+
+    Crie uma página responsiva que se adapta em 3 tamanhos:
+
+    📱 MOBILE (até 767px):
+    ┌─────────────────┐
+    │ [≡] Logo   [btn]│  ← navbar compacta
+    ├─────────────────┤
+    │   Título        │  ← fonte menor ~1.8rem
+    │   Subtítulo     │
+    │   [CTA]         │
+    ├─────────────────┤
+    │  ┌───────────┐  │
+    │  │   Card 1  │  │  ← 1 coluna
+    │  └───────────┘  │
+    │  ┌───────────┐  │
+    │  │   Card 2  │  │
+    │  └───────────┘  │
+    ├─────────────────┤
+    │     Footer      │  ← 1 coluna
+    └─────────────────┘
+
+    💻 TABLET (768px - 1023px):
+    ┌────────────────────────────┐
+    │ Logo  [links]        [btn] │  ← links aparecem
+    ├────────────────────────────┤
+    │   Título maior ~2.5rem     │
+    │   Subtítulo                │
+    │   [CTA]                    │
+    ├────────────────────────────┤
+    │  ┌──────┐  ┌──────┐       │
+    │  │Card 1│  │Card 2│       │  ← 2 colunas
+    │  └──────┘  └──────┘       │
+    │  ┌──────┐  ┌──────┐       │
+    │  │Card 3│  │Card 4│       │
+    └────────────────────────────┘
+
+    🖥️ DESKTOP (1024px+):
+    ┌──────────────────────────────────────┐
+    │ Logo    [Nav completa]         [btn] │
+    ├──────────────────────────────────────┤
+    │      Título grande ~3.5rem           │
+    │      Subtítulo                       │
+    │  [CTA Grátis]  [Ver Demo]            │
+    ├──────────────────────────────────────┤
+    │ ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐│
+    │ │Card 1│ │Card 2│ │Card 3│ │Card 4││ ← 4 colunas
+    │ └──────┘ └──────┘ └──────┘ └──────┘│
+    ├──────────────────────────────────────┤
+    │  Col1    Col2    Col3    Col4        │  ← footer 4 colunas
+    └──────────────────────────────────────┘
+
+    ESTRUTURA HTML:
+
+    <nav class="navbar">
+      <span class="logo">🚀 MeuSite</span>
+      <button class="hamburger" aria-label="Menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Produto</a></li>
+        <li><a href="#">Preços</a></li>
+        <li><a href="#">Sobre</a></li>
+      </ul>
+      <a href="#" class="btn-nav">Começar</a>
+    </nav>
+
+    <section class="hero">
+      <h1>Título Principal da Página</h1>
+      <p>Subtítulo explicativo em uma ou duas linhas.</p>
+      <div class="hero-botoes">
+        <a href="#" class="btn-primario">Começar Grátis</a>
+        <a href="#" class="btn-secundario">Ver Demo</a>
+      </div>
+    </section>
+
+    <section class="secao-cards">
+      <h2>Nossas Features</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-icon">🚀</div>
+          <h3>Feature 1</h3>
+          <p>Descrição da feature...</p>
+        </article>
+        <!-- 3 cards mais (4 ao total) -->
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div><h4>Produto</h4><ul>...</ul></div>
+        <div><h4>Empresa</h4><ul>...</ul></div>
+        <div><h4>Suporte</h4><ul>...</ul></div>
+        <div><h4>Legal</h4><ul>...</ul></div>
+      </div>
+      <p class="footer-copy">© 2025 MeuSite.</p>
+    </footer>
+
+    CSS DETALHADO POR BREAKPOINT:
+
+    — MOBILE (base, sem @media) —
+    .navbar:
+      display: flex; align-items: center; justify-content: space-between
+      padding: 0 16px; height: 60px; background: white; box-shadow suave
+
+    .nav-links:
+      display: none  ← ESCONDIDO no mobile!
+
+    .hamburger:
+      display: block  ← VISÍVEL no mobile
+
+    .hero:
+      padding: 60px 16px; text-align: center
+
+    .hero h1:
+      font-size: 1.8rem
+
+    .cards-grid:
+      display: grid
+      grid-template-columns: 1fr  ← 1 coluna no mobile
+      gap: 16px
+
+    .footer-grid:
+      display: grid
+      grid-template-columns: 1fr  ← 1 coluna no mobile
+      gap: 32px
+
+    — TABLET @media (min-width: 768px) —
+    .nav-links:
+      display: flex  ← APARECE no tablet+
+      gap: 24px; list-style: none
+
+    .hamburger:
+      display: none  ← SOME no tablet+
+
+    .hero h1:
+      font-size: 2.5rem
+
+    .cards-grid:
+      grid-template-columns: repeat(2, 1fr)  ← 2 colunas
+
+    .footer-grid:
+      grid-template-columns: repeat(2, 1fr)  ← 2 colunas
+
+    — DESKTOP @media (min-width: 1024px) —
+    .hero h1:
+      font-size: 3.5rem
+
+    .hero-botoes:
+      display: flex; gap: 16px; justify-content: center
+
+    .cards-grid:
+      grid-template-columns: repeat(4, 1fr)  ← 4 colunas!
+
+    .footer-grid:
+      grid-template-columns: repeat(4, 1fr)  ← 4 colunas!
+
+    💡 Como testar a responsividade:
+       No Chrome/Firefox: F12 → clique no ícone de celular 📱
+       (ou Ctrl+Shift+M no Chrome)
+       Redimensione a janela do navegador para simular diferentes telas!
+
+    💡 O hamburger menu: Neste exercício, o botão ☰ é só visual.
+       Para ele funcionar de verdade (abrir/fechar o menu), você
+       precisaria de JavaScript. Isso vem no Módulo 4!
+    ============================================================
+  -->
+
+  <!-- SEU CÓDIGO AQUI -->
+
+</body>
+</html>

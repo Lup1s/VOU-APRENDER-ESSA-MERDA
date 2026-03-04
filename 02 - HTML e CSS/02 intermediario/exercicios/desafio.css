@@ -1,0 +1,38 @@
+/* ============================================================
+   DESAFIO FINAL — Landing Page Completa
+   Arquivo CSS externo para desafio.html
+   ============================================================ */
+
+/* === VARIÁVEIS (defina aqui!) === */
+/* :root { } */
+
+/* === RESET & BASE === */
+/* * { box-sizing: border-box; margin: 0; padding: 0; } */
+/* body { font-family: var(--fonte-principal); ... } */
+
+/* === NAVBAR === */
+/* .navbar { position: fixed; top: 0; left: 0; width: 100%; ... } */
+
+/* === HERO === */
+/* .hero { background: linear-gradient(...); ... } */
+
+/* === FEATURES === */
+/* .features { ... } */
+/* .feature-card { ... } */
+/* .feature-card:hover { ... } */
+
+/* === COMO FUNCIONA === */
+/* .como-funciona { ... } */
+/* .passo { ... } */
+
+/* === DEPOIMENTOS === */
+/* .depoimentos { ... } */
+/* .depoimento-card { ... } */
+
+/* === CTA === */
+/* .cta { ... } */
+
+/* === FOOTER === */
+/* .footer { ... } */
+
+/* SEU CSS COMPLETO AQUI */

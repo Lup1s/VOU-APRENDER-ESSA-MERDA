@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 08 — Posicionamento CSS</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+    }
+
+    /* Espaço no topo por causa do fixed navbar */
+    /* body { padding-top: 70px; } */
+
+    .pagina {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .secao-titulo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin: 40px 0 16px;
+      color: #333;
+      border-left: 4px solid #6c63ff;
+      padding-left: 12px;
+    }
+
+    /* ========================================================
+       DEMONSTRAÇÃO 1 — RELATIVE + ABSOLUTE (Botão de fechar)
+       ======================================================== */
+    /* .demo-card { }  ← position: relative */
+    /* .btn-fechar { }  ← position: absolute, top e right */
+
+    /* ========================================================
+       DEMONSTRAÇÃO 2 — FIXED (Navbar fixa no topo)
+       ======================================================== */
+    /* .navbar-fixa { }  ← position: fixed, top: 0, left: 0, width: 100% */
+
+    /* ========================================================
+       DEMONSTRAÇÃO 3 — STICKY (Cabeçalho de seção gruda)
+       ======================================================== */
+    /* .lista-container { }  ← height fixa + overflow: auto */
+    /* .lista-header { }  ← position: sticky, top: 0 */
+
+    /* ========================================================
+       DEMONSTRAÇÃO 4 — Z-INDEX (Sobreposição de camadas)
+       ======================================================== */
+    /* .pilha { }  ← position: relative, height fixa */
+    /* .camada { }  ← position: absolute */
+    /* .camada-1 { }  ← z-index: 1 */
+    /* .camada-2 { }  ← z-index: 2 */
+    /* .camada-3 { }  ← z-index: 3 */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 08 — Posicionamento CSS: 4 Demonstrações Práticas
+    Nível: Intermediário
+    Tema: position static, relative, absolute, fixed, sticky, z-index
+    ============================================================
+
+    Crie as 4 demonstrações a seguir EM UMA SÓ PÁGINA.
+    Cada uma demonstra um tipo de posicionamento diferente.
+
+    ════════════════════════════════════════════════════════════
+    DEMONSTRAÇÃO 1 — position: relative + absolute
+    (Botão de fechar em um card de notificação)
+    ════════════════════════════════════════════════════════════
+    HTML:
+    <section>
+      <p class="secao-titulo">1. relative + absolute — Botão de Fechar</p>
+      <div class="demo-card">
+        <h3>📬 Nova Mensagem</h3>
+        <p>Você tem uma nova mensagem de João.</p>
+        <button class="btn-fechar">✕</button>
+      </div>
+    </section>
+
+    CSS:
+    .demo-card:
+    - position: relative       ← ÂNCORA para o botão absoluto
+    - background white; padding: 24px; border-radius: 12px
+    - box-shadow suave; max-width: 400px
+
+    .btn-fechar:
+    - position: absolute       ← sai do fluxo e se posiciona no pai
+    - top: 12px; right: 12px   ← canto superior direito do CARD (não da tela!)
+    - background: transparent; border: none; cursor: pointer
+    - font-size: 1.2rem; color: #999
+
+    ════════════════════════════════════════════════════════════
+    DEMONSTRAÇÃO 2 — position: fixed
+    (Navbar que fica no topo mesmo ao rolar a página)
+    ════════════════════════════════════════════════════════════
+    HTML:
+    <nav class="navbar-fixa">
+      <span class="logo">⚡ NavFixa</span>
+      <span style="color:#aaa; font-size:.85rem">
+        (Esta barra fica fixa no topo ao rolar!)
+      </span>
+    </nav>
+
+    CSS:
+    .navbar-fixa:
+    - position: fixed          ← sai do fluxo E fica fixo na janela
+    - top: 0; left: 0
+    - width: 100%; height: 60px
+    - background escuro; color branco
+    - display: flex; align-items: center; justify-content: space-between
+    - padding horizontal; z-index: 1000 (para ficar acima de tudo)
+
+    ⚠️ Lembre-se: adicionar padding-top ao body igual à altura da navbar!
+    body { padding-top: 70px; }
+    Sem isso, o navbar cobre o conteúdo do topo.
+
+    ════════════════════════════════════════════════════════════
+    DEMONSTRAÇÃO 3 — position: sticky
+    (Cabeçalho de lista que gruda ao rolar dentro da caixa)
+    ════════════════════════════════════════════════════════════
+    HTML:
+    <section>
+      <p class="secao-titulo">3. sticky — Cabeçalho Gruda ao Rolar</p>
+      <div class="lista-container">
+        <div class="lista-header">📋 Tarefas do Dia</div>
+        <ul class="lista-itens">
+          <li>Tarefa 1</li>
+          <li>Tarefa 2</li>
+          ... (8+ tarefas para ter scroll)
+        </ul>
+      </div>
+    </section>
+
+    CSS:
+    .lista-container:
+    - height: 220px           ← ESSENCIAL: deve ter altura limitada
+    - overflow-y: auto        ← ESSENCIAL: deve ter scroll
+    - border; border-radius; background white
+
+    .lista-header:
+    - position: sticky        ← gruda no topo AO ROLAR dentro da caixa
+    - top: 0                  ← gruda quando chegar no topo
+    - background: #6c63ff; color white
+    - padding: 12px; font-weight bold; z-index: 10
+
+    .lista-itens li:
+    - padding: 12px 16px; border-bottom
+
+    ════════════════════════════════════════════════════════════
+    DEMONSTRAÇÃO 4 — z-index (Pilha de camadas sobrepostas)
+    ════════════════════════════════════════════════════════════
+    HTML:
+    <section>
+      <p class="secao-titulo">4. z-index — Sobreposição de Camadas</p>
+      <div class="pilha">
+        <div class="camada camada-1">z-index: 1 (fundo)</div>
+        <div class="camada camada-2">z-index: 2 (meio)</div>
+        <div class="camada camada-3">z-index: 3 (frente)</div>
+      </div>
+    </section>
+
+    CSS:
+    .pilha:
+    - position: relative; height: 160px; max-width: 400px
+
+    .camada:
+    - position: absolute      ← absolutas dentro do pai relativo
+    - width: 240px; padding: 16px; border-radius: 8px
+    - font-weight bold; color white
+
+    .camada-1: top: 30px; left: 0;   z-index: 1; background: #e74c3c
+    .camada-2: top: 55px; left: 40px; z-index: 2; background: #3498db
+    .camada-3: top: 80px; left: 80px; z-index: 3; background: #2ecc71
+
+    RESULTADO ESPERADO:
+    ┌─────────────────────────────────┐  ← navbar fixa (topo)
+    │ Demo 1 — Card com botão ✕       │
+    │ Demo 2 — (veja topo da janela)  │
+    │ Demo 3 — Lista com header grude │
+    │ Demo 4 — Camadas empilhadas     │
+    │           ┌──────────────────┐  │
+    │           │  ┌────────────────┤  │
+    │           │  │  ┌─────────────┤  │
+    │           └──┘  │  (verde)    │  │
+    └─────────────────────────────────┘
+    ============================================================
+  -->
+
+  <!-- NAVBAR FIXA (fica fora do .pagina para cobrir toda a tela) -->
+  <!-- SEU CÓDIGO DA NAVBAR FIXA AQUI -->
+
+  <div class="pagina">
+
+    <!-- DEMO 1 -->
+    <p class="secao-titulo">1. relative + absolute — Botão de Fechar</p>
+    <!-- SEU CÓDIGO AQUI -->
+
+    <!-- DEMO 2 -->
+    <p class="secao-titulo">2. fixed — (A navbar fixa está no topo da janela!)</p>
+    <p style="color:#666; margin-bottom: 40px; font-size: .9rem">
+      Role a página para ver a navbar grudada no topo.
+    </p>
+
+    <!-- DEMO 3 -->
+    <p class="secao-titulo">3. sticky — Cabeçalho que Gruda ao Rolar</p>
+    <!-- SEU CÓDIGO AQUI -->
+
+    <!-- DEMO 4 -->
+    <p class="secao-titulo">4. z-index — Sobreposição de Camadas</p>
+    <!-- SEU CÓDIGO AQUI -->
+
+    <!-- CONTEÚDO EXTRA PARA GERAR SCROLL -->
+    <div style="height: 600px; background: white; border-radius: 12px; 
+                margin-top: 40px; display: flex; align-items: center; 
+                justify-content: center; color: #aaa; font-size: 1.2rem;">
+      ↑ Role para cima para ver a navbar fixa
+    </div>
+
+  </div>
+
+</body>
+</html>

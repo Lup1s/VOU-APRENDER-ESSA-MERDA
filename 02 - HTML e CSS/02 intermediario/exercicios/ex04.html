@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 04 — Navbar com Flexbox</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      /* Adicione padding-top aqui para o conteúdo não ficar atrás da navbar */
+    }
+
+    /* === NAVBAR === */
+    /* .navbar { } */
+    /* .navbar-logo { } */
+    /* .navbar-links { } */
+    /* .navbar-links a { } */
+    /* .navbar-links a:hover { } */
+    /* .navbar-links a.ativo { } */
+    /* .btn-cta { } */
+    /* .btn-cta:hover { } */
+
+    /* === CONTEÚDO DA PÁGINA (para ter algo para scrollar) === */
+    .conteudo {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .secao {
+      margin-bottom: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 04 — Navbar com Flexbox
+    Nível: Intermediário
+    Tema: display flex, justify-content, align-items,
+          position fixed, gap, :hover, links de navegação
+    ============================================================
+
+    Crie uma NAVBAR PROFISSIONAL que fica fixa no topo da página.
+
+    ESTRUTURA DA NAVBAR:
+    <nav class="navbar">
+      <!-- Logo à esquerda -->
+      <a href="#" class="navbar-logo">MeuSite</a>
+
+      <!-- Links no meio ou à direita -->
+      <ul class="navbar-links">
+        <li><a href="#inicio" class="ativo">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+
+      <!-- Botão CTA (Call to Action) -->
+      <a href="#contato" class="btn-cta">Entrar em Contato</a>
+    </nav>
+
+    REQUISITOS CSS DA NAVBAR:
+    1. .navbar:
+       - position: fixed; top: 0; left: 0; width: 100%;
+       - display: flex; align-items: center; justify-content: space-between
+       - padding; background; box-shadow
+       - z-index: 100 (para ficar na frente do conteúdo)
+
+    2. .navbar-logo:
+       - font-weight: bold; font-size maior; text-decoration: none
+       - color que combine com o fundo da navbar
+
+    3. .navbar-links:
+       - display: flex; gap; list-style: none
+       - Links: text-decoration: none, color, padding
+
+    4. .navbar-links a:hover:
+       - Mude a cor ou adicione um border-bottom
+
+    5. .navbar-links a.ativo:
+       - Estilo diferente para indicar a página atual
+         (ex: border-bottom de outra cor, cor diferente, bold)
+
+    6. .btn-cta:
+       - Parece um botão (não apenas um link)
+       - background colorido, text branco, border-radius, padding
+       - :hover mais escuro
+
+    ADICIONE CONTEÚDO PARA SCROLLAR:
+    Crie pelo menos 3-4 <section> com conteúdo fictício longo
+    para que seja possível scrollar e ver a navbar fixa em ação.
+    Dê ids às seções correspondentes aos links do menu (inicio, sobre, etc.)
+
+    RESULTADO ESPERADO:
+    ┌──────────────────────────────────────────────┐
+    │  MeuSite | Início Sobre Projetos | [Contato] │ ← navbar fixa
+    ├──────────────────────────────────────────────┤
+    │                                              │
+    │  Conteúdo da página...                       │
+    │  (scrollável, navbar permanece visível)      │
+    │                                              │
+    └──────────────────────────────────────────────┘
+
+    💡 Dica: Calcule o padding-top do body igual à altura da navbar
+    para que o conteúdo não fique escondido atrás dela.
+    Se a navbar tem height: 64px → body { padding-top: 64px; }
+    ============================================================
+  -->
+
+  <!-- NAVBAR -->
+  <!-- SEU CÓDIGO AQUI -->
+
+  <!-- CONTEÚDO DA PÁGINA (para scrollar) -->
+  <div class="conteudo">
+    <section class="secao" id="inicio">
+      <h1>Início</h1>
+      <!-- Adicione texto/conteúdo suficiente para precisar de scroll -->
+    </section>
+    <section class="secao" id="sobre">
+      <h2>Sobre</h2>
+    </section>
+    <section class="secao" id="projetos">
+      <h2>Projetos</h2>
+    </section>
+    <section class="secao" id="contato">
+      <h2>Contato</h2>
+    </section>
+  </div>
+
+</body>
+</html>

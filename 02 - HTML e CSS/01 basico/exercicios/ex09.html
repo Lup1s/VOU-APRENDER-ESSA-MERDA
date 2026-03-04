@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 09 — Cores e Backgrounds</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    /* Estilos gerais para todas as seções */
+    section {
+      padding: 40px 32px;
+    }
+
+    section h2 {
+      margin-bottom: 12px;
+      font-size: 1.5rem;
+    }
+
+    section p {
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    /* SEU CSS AQUI — estilize cada seção com seu formato de cor */
+    /* #secao-nome { background: nome-da-cor; color: ...; } */
+    /* #secao-hex { background: #??????; color: #??????; } */
+    /* #secao-rgb { background: rgb(...); color: rgba(...); } */
+    /* #secao-hsl-1 { background: hsl(...); color: ...; } */
+    /* #secao-hsl-2 { background: hsl(...); color: ...; } */
+    /* #secao-hsl-3 { background: hsl(...); color: ...; } */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 09 — Cores e Backgrounds
+    Nível: Básico
+    Tema: color names, #hex, rgb(), rgba(), hsl()
+    ============================================================
+
+    Crie 4 seções, uma para cada formato de cor.
+    Cada seção já tem um id definido no HTML abaixo.
+    Complete o CSS acima com as cores corretas.
+
+    SEÇÃO 1 — #secao-nome: use NOME de cor em inglês
+    Exemplo: background: coral;  color: white;
+    Escolha qualquer cor pelo nome — pesquise a lista de
+    140 nomes disponíveis em: https://www.w3schools.com/colors/colors_names.asp
+
+    SEÇÃO 2 — #secao-hex: use HEXADECIMAL (#RRGGBB)
+    Escolha uma cor azul, verde ou roxa em hex.
+    Use https://htmlcolorcodes.com para encontrar o código.
+
+    SEÇÃO 3 — #secao-rgb: demonstre a TRANSPARÊNCIA com rgba()
+    - background: rgb(255, 87, 34)  (laranja, por exemplo)
+    - Crie 3 <p> dentro com fundos rgba() de transparência diferente:
+      style="background: rgba(0,0,0,0.1)"
+      style="background: rgba(0,0,0,0.3)"
+      style="background: rgba(0,0,0,0.6)"
+    Observe como a transparência funciona.
+
+    SEÇÃO 4 — #secao-hsl: crie 3 sub-seções com o MESMO matiz
+    mas luminosidades diferentes:
+    hsl(210, 70%, 30%)  → escuro
+    hsl(210, 70%, 55%)  → médio
+    hsl(210, 70%, 80%)  → claro
+    Use 3 divs internas ou 3 seções com ids hsl-1, hsl-2, hsl-3.
+
+    REGRA DE CONTRASTE: Garanta que o texto seja LEGÍVEL
+    em cada fundo (texto claro em fundo escuro, texto escuro
+    em fundo claro).
+
+    RESULTADO ESPERADO:
+    ┌────────────────────────────────────────┐
+    │ [fundo: nome de cor]                   │
+    │  Seção 1: Color Names                  │
+    │  background: coral (ou outra...)       │
+    ├────────────────────────────────────────┤
+    │ [fundo: hexadecimal]                   │
+    │  Seção 2: Hexadecimal                  │
+    │  background: #1565c0 (ou outro...)     │
+    ├────────────────────────────────────────┤
+    │ [fundo: rgb() com camadas rgba]        │
+    │  Seção 3: RGB e RGBA (transparência)   │
+    │  [██ 10%] [████ 30%] [██████ 60%]      │
+    ├────────────────────────────────────────┤
+    │ [escuro]  [médio]  [claro]             │
+    │  Seção 4: HSL — mesmo matiz, 3 tons    │
+    └────────────────────────────────────────┘
+    ============================================================
+  -->
+
+  <section id="secao-nome">
+    <h2>Seção 1: Color Names</h2>
+    <!-- SEU CÓDIGO AQUI — adicione um <p> explicando a cor escolhida -->
+  </section>
+
+  <section id="secao-hex">
+    <h2>Seção 2: Hexadecimal</h2>
+    <!-- SEU CÓDIGO AQUI — adicione um <p> com o código hex escolhido -->
+  </section>
+
+  <section id="secao-rgb">
+    <h2>Seção 3: RGB e RGBA (Transparência)</h2>
+    <!-- SEU CÓDIGO AQUI — adicione os 3 parágrafos com rgba() diferente -->
+  </section>
+
+  <div>
+    <h2 style="padding: 20px 32px;">Seção 4: HSL — Mesmo Matiz, 3 Luminosidades</h2>
+    <section id="secao-hsl-1">
+      <!-- SEU CÓDIGO AQUI — hsl escuro -->
+    </section>
+    <section id="secao-hsl-2">
+      <!-- SEU CÓDIGO AQUI — hsl médio -->
+    </section>
+    <section id="secao-hsl-3">
+      <!-- SEU CÓDIGO AQUI — hsl claro -->
+    </section>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 08 — Box Model</title>
+  <style>
+    /* RESET — sempre coloque isso no início! */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #e8eaf6;
+      padding: 32px;
+    }
+
+    /* SEU CSS AQUI */
+    /* Estilos das 3 caixas lado a lado: */
+    /* .caixa { } */
+    /* .caixa-1 { } */
+    /* .caixa-2 { } */
+    /* .caixa-3 { } */
+
+    /* A 4ª caixa centralizada: */
+    /* .caixa-centralizada { } */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 08 — Box Model
+    Nível: Básico
+    Tema: margin, padding, border, width, height,
+          box-sizing, margin auto, display inline-block
+    ============================================================
+
+    Crie uma página que demonstra VISUALMENTE cada camada
+    do box model.
+
+    PARTE 1 — 3 caixas lado a lado:
+    Crie 3 <div> com as classes "caixa" e "caixa-1", "caixa-2", "caixa-3".
+    Use display: inline-block para ficarem na mesma linha.
+
+    Cada caixa deve ter:
+    - width: 180px  |  height: 180px
+    - Um texto no centro (o nome da caixa)
+
+    CAIXA 1 — Pouco padding:
+    - background: #ef9a9a  (vermelho claro)
+    - padding: 8px
+    - border: 3px solid #c62828
+    - margin: 16px
+
+    CAIXA 2 — Médio padding:
+    - background: #a5d6a7  (verde claro)
+    - padding: 24px
+    - border: 3px dashed #2e7d32
+    - margin: 16px
+
+    CAIXA 3 — Muito padding:
+    - background: #90caf9  (azul claro)
+    - padding: 40px
+    - border: 3px dotted #0d47a1
+    - margin: 16px
+
+    OBSERVE: Mesmo com box-sizing: border-box, as 3 caixas
+    têm o mesmo width (180px). O padding "come" o espaço
+    interno, não aumenta o tamanho externo. Isso é a mágica
+    do border-box!
+
+    PARTE 2 — Caixa centralizada:
+    Crie um <div class="caixa-centralizada"> com:
+    - max-width: 600px
+    - margin: 32px auto  (auto centraliza horizontalmente!)
+    - padding: 32px
+    - background: white
+    - border-radius: 8px
+    - Um <h2> e um <p> de texto dentro
+
+    RESULTADO ESPERADO:
+    ┌──────────────────────────────────────────┐
+    │  [bg azul claro]                         │
+    │                                          │
+    │ [vermelha] [verde]  [azul]               │
+    │  padding:8  pad:24   pad:40              │
+    │  solid      dashed   dotted              │
+    │                                          │
+    │         ┌─────────────────┐              │
+    │         │   Box Model     │              │
+    │         │  centralizado   │ ← max-width  │
+    │         └─────────────────┘              │
+    └──────────────────────────────────────────┘
+
+    💡 Dica: Abra o DevTools do navegador (F12), clique em um
+    elemento e vá na aba "Computed" ou "Box Model" para ver
+    visualmente as camadas coloridas do box model!
+    ============================================================
+  -->
+
+  <!-- SEU CÓDIGO AQUI (as 3 caixas e a caixa centralizada) -->
+
+</body>
+</html>

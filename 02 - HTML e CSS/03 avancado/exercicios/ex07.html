@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 07 Avançado — Acessibilidade e ARIA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: white;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+
+    /* === CLASSE SR-ONLY (Screen Reader Only) ===
+       Este é um dos padrões mais importantes de acessibilidade!
+       Esconde visualmente o elemento, mas mantém para leitores de tela.
+    */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* === FOCO VISÍVEL (NUNCA remova o outline sem alternativa!) === */
+    /* :focus-visible → aplica estilos APENAS quando foco vem do teclado */
+    /* :focus → aplica em qualquer foco (teclado E mouse) */
+
+    /* :focus-visible { outline: 3px solid #0057ff; outline-offset: 3px; } */
+
+    /* Resetar o outline padrão feio do navegador E colocar um bonito: */
+    /* *:focus { outline: none; } */
+    /* *:focus-visible { outline: 3px solid #0057ff; outline-offset: 2px; } */
+
+    /* === ÍCONES DECORATIVOS (escondem do leitor de tela) === */
+    /* [aria-hidden="true"] { pointer-events: none; } */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 07 (AVANÇADO) — Acessibilidade Web e Atributos ARIA
+    Nível: Avançado
+    Tema: ARIA roles/labels/describedby, sr-only, :focus-visible,
+          contraste de cores, navegação por teclado, alt text
+    ============================================================
+
+    POR QUE ACESSIBILIDADE IMPORTA?
+    ════════════════════════════════
+    - ~15% da população mundial tem alguma deficiência
+    - Usuários podem navegar só com teclado (sem mouse)
+    - Leitores de tela leem o HTML em voz alta
+    - Boas práticas beneficiam TODOS (SEO, usabilidade, contextos difíceis)
+    - Em muitos países, é requisito LEGAL para sites governamentais
+
+    QUEM SE BENEFICIA:
+    - Pessoas cegas → usam leitores de tela (NVDA, VoiceOver, JAWS)
+    - Pessoas com baixa visão → aumentam o zoom da página
+    - Pessoas com deficiência motora → navegam só pelo teclado
+    - Idosos → geralmente preferem texto maior e alto contraste
+    - Você mesmo! → ao navegar em telas brilhantes, com preguiça de usar o mouse...
+
+    ════════════════════════════════════════════════════
+    CONCEITO 1 — Semântica HTML (a base da acessibilidade)
+    ════════════════════════════════════════════════════
+    HTML semântico JÁ fornece acessibilidade por padrão!
+
+    ❌ RUIM (sem semântica):
+    <div class="botao" onclick="enviar()">Enviar</div>
+    → Leitor de tela lê: "Enviar" (apenas texto)
+    → Não indica que é clicável
+    → Não funciona com Enter/Space no teclado
+
+    ✅ BOM (semântico):
+    <button type="submit">Enviar</button>
+    → Leitor de tela lê: "Enviar, botão"
+    → Indica que é interativo
+    → Funciona com Enter/Space automaticamente
+
+    HIERARQUIA:
+    ✅ Use <h1>-<h6> na ordem correta (não pule de h1 para h4)
+    ✅ Use <nav>, <main>, <aside>, <footer> (landmarks)
+    ✅ Use <button> para ações, <a> para navegação
+    ✅ Use <label> com <input> (sempre!)
+    ✅ Use <table> com <caption>, <thead>, <th scope="col/row">
+
+    ════════════════════════════════════════════════════
+    CONCEITO 2 — Atributos ARIA
+    ════════════════════════════════════════════════════
+    ARIA = Accessible Rich Internet Applications
+    Adiciona semântica quando HTML puro não é suficiente.
+
+    REGRA DE OURO: "Não use ARIA se HTML semântico resolve."
+    → <button> é melhor que <div role="button">
+
+    ATRIBUTOS MAIS COMUNS:
+
+    aria-label="Descrição"
+    → Nome acessível quando texto visível não é suficiente
+    <button aria-label="Fechar modal">✕</button>
+    → Leitor de tela lê: "Fechar modal, botão" (não "✕, botão")
+
+    aria-labelledby="id-do-titulo"
+    → O texto de outro elemento serve como nome
+    <section aria-labelledby="titulo-secao">
+      <h2 id="titulo-secao">Projetos</h2>
+      ...
+    </section>
+
+    aria-describedby="id-da-descricao"
+    → Texto extra que descreve o elemento
+    <input aria-describedby="dica-senha">
+    <p id="dica-senha">Mínimo 8 caracteres, com número e símbolo</p>
+
+    aria-hidden="true"
+    → Esconde do leitor de tela (para ícones decorativos)
+    <span aria-hidden="true">🎨</span> Arte
+    → Leitor lê apenas "Arte", não "emoji de paleta Arte"
+
+    aria-expanded="false/true"
+    → Indica se um elemento está aberto ou fechado
+    <button aria-expanded="false" aria-controls="menu">
+      Menu
+    </button>
+    <ul id="menu" hidden>...</ul>
+
+    role="..."
+    → Define o papel semântico quando HTML não tem elemento adequado
+    Exemplos: role="dialog", role="alert", role="tab", role="status"
+
+    ════════════════════════════════════════════════════
+    CONCEITO 3 — Contraste de Cores (WCAG)
+    ════════════════════════════════════════════════════
+    WCAG = Web Content Accessibility Guidelines (padrão internacional)
+
+    Contraste mínimo obrigatório (razão de contraste):
+    - Nível AA (obrigatório): texto normal → 4.5:1 | texto grande → 3:1
+    - Nível AAA (ideal): texto normal → 7:1 | texto grande → 4.5:1
+
+    EXEMPLOS:
+    ✅ #333333 sobre #ffffff → 12.6:1 (excelente)
+    ✅ #ffffff sobre #2d6a4f → 7.2:1 (ótimo)
+    ⚠️ #767676 sobre #ffffff → 4.5:1 (mínimo para texto pequeno)
+    ❌ #aaaaaa sobre #ffffff → 2.3:1 (FALHA — não use!)
+    ❌ #ffff00 sobre #ffffff → 1.1:1 (quase invisível!)
+
+    Ferramenta gratuita: https://webaim.org/resources/contrastchecker/
+
+    ════════════════════════════════════════════════════
+    EXERCÍCIO PRÁTICO — 4 seções a criar
+    ════════════════════════════════════════════════════
+
+    SEÇÃO 1 — Formulário de Login Acessível:
+    Crie um formulário com:
+    ✅ <label> conectado a cada <input> via "for/id"
+    ✅ aria-describedby com dica de senha
+    ✅ aria-required="true" nos campos obrigatórios
+    ✅ Botão com tipo submit (não div!)
+    ✅ :focus-visible estilizado (outline visível ao navegar pelo Tab)
+    ✅ Mensagem de erro com role="alert" (leitores anunciam erros)
+
+    <form>
+      <div class="campo">
+        <label for="email">E-mail <span aria-hidden="true">*</span>
+          <span class="sr-only">(obrigatório)</span>
+        </label>
+        <input type="email" id="email" name="email"
+               aria-required="true"
+               aria-describedby="email-dica">
+        <p id="email-dica" class="dica-campo">
+          Use o formato nome@dominio.com
+        </p>
+      </div>
+
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha"
+               aria-describedby="senha-dica"
+               aria-required="true">
+        <p id="senha-dica" class="dica-campo">
+          Mínimo 8 caracteres, com número e símbolo
+        </p>
+      </div>
+
+      <button type="submit">Entrar</button>
+    </form>
+
+    SEÇÃO 2 — Botões de Ícone Acessíveis:
+    Botões com apenas ícone PRECISAM de aria-label!
+
+    <div class="botoes-icone">
+      <button aria-label="Curtir post">❤️</button>
+      <button aria-label="Compartilhar">📤</button>
+      <button aria-label="Salvar nos favoritos">🔖</button>
+      <button aria-label="Excluir post">🗑️</button>
+    </div>
+
+    Compare com botões com texto (não precisam de aria-label):
+    <button>❤️ Curtir</button>
+    <button>📤 Compartilhar</button>
+
+    SEÇÃO 3 — Navegação por Skip Link:
+    Skip links permitem que usuários de teclado "pulem" a navbar
+    e vão direto ao conteúdo principal.
+
+    <a href="#conteudo-principal" class="skip-link">
+      Pular para o conteúdo principal
+    </a>
+
+    CSS do skip-link:
+    .skip-link {
+      position: absolute;
+      top: -100px;           ← fora da tela por padrão
+      left: 16px;
+      background: #0057ff;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 16px;             ← aparece APENAS quando recebe foco!
+    }
+
+    SEÇÃO 4 — Cores com Contraste Adequado:
+    Crie 4 caixas demonstrando:
+    ✅ Verde — combinação com bom contraste
+    ✅ Azul — combinação com bom contraste
+    ❌ Cinza fraco — falha de contraste (mostre o problema!)
+    ❌ Amarelo — falha em texto pequeno
+
+    <div class="contraste-demo">
+      <div class="cor-boa verde">✅ Texto legível — 7.2:1</div>
+      <div class="cor-boa azul">✅ Texto legível — 8.5:1</div>
+      <div class="cor-ruim cinza">❌ Difícil de ler — 2.3:1</div>
+      <div class="cor-ruim amarelo">❌ Quase invisível — 1.1:1</div>
+    </div>
+
+    💡 Teste de acessibilidade básico:
+    1. Navegue pela página usando apenas o TAB e ENTER (sem mouse)
+    2. O foco visível deve sempre ser visível em todos os elementos
+    3. Se você não consegue operar alguma função sem mouse → bug!
+    ============================================================
+  -->
+
+  <!-- SKIP LINK (deve ser o PRIMEIRO elemento do body) -->
+  <!-- SEU CÓDIGO AQUI -->
+
+  <header>
+    <nav aria-label="Navegação principal">
+      <!-- SEU CÓDIGO AQUI -->
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+
+    <h1>Demonstração de Acessibilidade</h1>
+
+    <!-- SEÇÃO 1: Formulário -->
+    <section aria-labelledby="titulo-form">
+      <h2 id="titulo-form">1. Formulário de Login Acessível</h2>
+      <!-- SEU CÓDIGO AQUI -->
+    </section>
+
+    <!-- SEÇÃO 2: Botões de ícone -->
+    <section aria-labelledby="titulo-botoes">
+      <h2 id="titulo-botoes">2. Botões com e sem aria-label</h2>
+      <!-- SEU CÓDIGO AQUI -->
+    </section>
+
+    <!-- SEÇÃO 3: Skip link (já criado no topo) -->
+    <section aria-labelledby="titulo-skip">
+      <h2 id="titulo-skip">3. Skip Link (tab na página para ver)</h2>
+      <p>Pressione <kbd>Tab</kbd> na página para ativar o Skip Link no topo.</p>
+    </section>
+
+    <!-- SEÇÃO 4: Contraste -->
+    <section aria-labelledby="titulo-contraste">
+      <h2 id="titulo-contraste">4. Contraste de Cores</h2>
+      <!-- SEU CÓDIGO AQUI -->
+    </section>
+
+  </main>
+
+</body>
+</html>

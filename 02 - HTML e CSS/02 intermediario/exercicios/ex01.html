@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 01 — HTML Semântico</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f0f2f5; color: #333; }
+
+    /* Dê cores de fundo diferentes para identificar cada área visualmente */
+    /* header { background: ...; } */
+    /* nav { background: ...; } */
+    /* main { ... } */
+    /* article { background: ...; } */
+    /* aside { background: ...; } */
+    /* footer { background: ...; } */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 01 — HTML Semântico
+    Nível: Intermediário
+    Tema: header, nav, main, article, aside, footer, section,
+          time, figure — semântica correta
+    ============================================================
+
+    Crie a estrutura de um BLOG usando APENAS tags semânticas.
+    Não use <div> onde houver uma tag semântica adequada.
+
+    ESTRUTURA OBRIGATÓRIA:
+
+    ┌─────────────────────────────────────────┐
+    │  <header>                               │
+    │    Logo (texto estilizado) + <nav>      │
+    │    <nav> com <ul> e 4 links de menu     │
+    │  </header>                              │
+    ├────────────────────┬────────────────────┤
+    │  <main>            │  <aside>           │
+    │                    │                    │
+    │  <article>         │  <h3>Categorias</h3│
+    │    <header>        │  <ul>              │
+    │      <h2>Título</h2│    <li>Tech</li>   │
+    │      <time>data</time>  <li>Dicas</li>  │
+    │    </header>       │    ...             │
+    │    <p>Conteúdo</p> │  </ul>             │
+    │    <footer>        │                    │
+    │      Autor + link  │  <h3>Populares</h3>│
+    │    </footer>       │  <ol>              │
+    │  </article>        │    <li>Post 1</li> │
+    │                    │    ...             │
+    │  <article>         │  </ol>             │
+    │    (segundo post)  │                    │
+    │  </article>        │                    │
+    │  </main>           │                    │
+    ├────────────────────┴────────────────────┤
+    │  <footer>                               │
+    │    © 2026 | Links de rodapé             │
+    │  </footer>                              │
+    └─────────────────────────────────────────┘
+
+    DETALHES DE CADA ARTIGO:
+    - <header> interno: <h2> (título) + <time datetime="YYYY-MM-DD">
+    - Pelo menos 1 <p> de conteúdo
+    - Um <figure> com <img> e <figcaption>
+    - <footer> interno: "Por [Autor]" + <a href="#">Leia mais →</a>
+
+    DETALHES DA SIDEBAR (<aside>):
+    - Seção de categorias (<ul>)
+    - Seção de posts populares (<ol>)
+
+    REQUISITOS CSS:
+    - Cada tag semântica com cor de fundo diferente (para identificar visualmente)
+    - main: display flex (para colocar article + aside lado a lado) — 
+      artigos: flex: 1, aside: flex: 0 0 260px
+    - Links sem sublinhado por padrão, sublinhado no :hover
+
+    💡 Dica: Use o atributo datetime no <time> para o formato correto:
+    <time datetime="2026-03-03">3 de março de 2026</time>
+    ============================================================
+  -->
+
+  <!-- SEU CÓDIGO AQUI -->
+
+</body>
+</html>

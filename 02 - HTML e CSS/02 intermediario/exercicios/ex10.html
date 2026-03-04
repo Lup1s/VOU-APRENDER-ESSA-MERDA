@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 10 — Variáveis CSS e Temas</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ═══════════════════════════════════════════════════════
+       TEMA PADRÃO — Defina as variáveis no :root
+       ═══════════════════════════════════════════════════════
+       O :root é o elemento raiz (html). Variáveis definidas
+       aqui ficam disponíveis para TODO o documento.
+
+       Crie variáveis para:
+       - Cores principais (primária, secundária, accent)
+       - Cores de fundo (fundo da página, fundo de cards)
+       - Cores de texto (texto principal, texto secundário)
+       - Espaçamentos e border-radius
+    */
+
+    /* :root { } */
+
+    /* ═══════════════════════════════════════════════════════
+       TEMA ALTERNATIVO — Sobrescreve as variáveis do :root
+       ═══════════════════════════════════════════════════════
+       Quando o atributo data-theme="alternativo" for adicionado
+       ao <html>, as variáveis são redefinidas.
+       O RESTANTE do CSS não muda — ele apenas usa var() e
+       as novas cores entram automaticamente!
+    */
+
+    /* [data-theme="alternativo"] { } */
+
+    /* ═══════════════════════════════════════════════════════
+       ESTILOS QUE USAM AS VARIÁVEIS
+       ═══════════════════════════════════════════════════════
+       Todos os estilos abaixo devem usar var(--nome-variavel)
+       em vez de valores fixos de cor.
+    */
+
+    body {
+      font-family: Arial, sans-serif;
+      /* background: var(--cor-fundo); */
+      /* color: var(--cor-texto); */
+      /* transition: background 0.4s, color 0.4s; */
+    }
+
+    /* .header { } */
+    /* .logo { } */
+    /* .nav-links a { } */
+
+    /* .btn-tema { }  ← botão que troca o tema */
+    /* .btn-tema:hover { } */
+
+    /* .hero { }  ← seção de destaque principal */
+    /* .hero h1 { } */
+    /* .hero p { } */
+    /* .btn-cta { }  ← botão de call-to-action */
+
+    /* .secao { }  ← padding das seções */
+    /* .secao h2 { } */
+
+    /* .cards-grid { }  ← Flexbox para os cards */
+    /* .card { }  ← card de produto/feature */
+    /* .card-icon { }  ← ícone grande */
+    /* .card h3 { } */
+    /* .card p { } */
+
+    /* .footer { } */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 10 — Variáveis CSS + Sistema de Temas
+    Nível: Intermediário
+    Tema: custom properties (--variavel), var(), :root,
+          atributo [data-theme], transition para mudança suave
+    ============================================================
+
+    Crie uma página de produto que usa variáveis CSS para TODAS
+    as cores. Implemente dois temas visuais distintos.
+
+    COMO FUNCIONA O SISTEMA DE TEMAS:
+    ┌────────────────────────────────────────────────────────┐
+    │  :root {                   [data-theme="alternativo"] {│
+    │    --cor-primaria: #6c63ff;   --cor-primaria: #ff6b35; │
+    │    --cor-fundo: #ffffff;      --cor-fundo: #1a1a2e;    │
+    │    --cor-texto: #333333;      --cor-texto: #e0e0e0;    │
+    │  }                         }                           │
+    │                                                        │
+    │  .btn { background: var(--cor-primaria); }             │
+    │  ↑ Este CSS NÃO MUDA. Quando o tema troca, as          │
+    │    variáveis mudam, e os estilos atualizam sozinhos!   │
+    └────────────────────────────────────────────────────────┘
+
+    VARIÁVEIS SUGERIDAS PARA CADA TEMA:
+
+    TEMA PADRÃO (claro + roxo):          TEMA ALTERNATIVO (escuro + laranja):
+    --cor-primaria:    #6c63ff           --cor-primaria:    #ff6b35
+    --cor-secundaria:  #4ecdc4           --cor-secundaria:  #ffd93d
+    --cor-accent:      #ff6b9d           --cor-accent:      #6bcb77
+    --cor-fundo:       #f8f9fa           --cor-fundo:       #0d0d1a
+    --cor-fundo-card:  #ffffff           --cor-fundo-card:  #1a1a2e
+    --cor-texto:       #2d2d2d           --cor-texto:       #e0e0ff
+    --cor-texto-fraco: #666666           --cor-texto-fraco: #8888aa
+    --sombra:          0 4px 12px rgba(0,0,0,.1)
+                                         --sombra:          0 4px 20px rgba(0,0,0,.4)
+    --radius:          12px              --radius:          4px (bordas quadradas)
+
+    ESTRUTURA DA PÁGINA:
+
+    ┌─────────────────────────────────────────────────────────┐
+    │  HEADER                                                 │
+    │  [⚡ Logo]     [Home] [Produto] [Preços]   [🌗 Tema]   │
+    ├─────────────────────────────────────────────────────────┤
+    │  HERO                                                   │
+    │  (background: gradiente usando var(--cor-primaria))     │
+    │  Título grande                                          │
+    │  Subtítulo                                              │
+    │  [Começar Agora →]                                      │
+    ├─────────────────────────────────────────────────────────┤
+    │  SEÇÃO DE FEATURES (3 cards com ícone)                  │
+    │  ┌──────────┐  ┌──────────┐  ┌──────────┐              │
+    │  │ 🚀       │  │ 🎯       │  │ 💡       │              │
+    │  │ Rápido   │  │ Focado   │  │ Inovador │              │
+    │  │ Texto... │  │ Texto... │  │ Texto... │              │
+    │  └──────────┘  └──────────┘  └──────────┘              │
+    ├─────────────────────────────────────────────────────────┤
+    │  FOOTER                                                 │
+    │  © 2025 MeuProduto. Todos os direitos reservados.      │
+    └─────────────────────────────────────────────────────────┘
+
+    HTML DETALHADO:
+
+    <header class="header">
+      <span class="logo">⚡ MeuProduto</span>
+      <nav class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Produto</a>
+        <a href="#">Preços</a>
+      </nav>
+      <button class="btn-tema" onclick="trocarTema()">🌗 Trocar Tema</button>
+    </header>
+
+    <section class="hero">
+      <h1>Solução incrível para o seu problema</h1>
+      <p>Subtítulo explicando o produto em uma linha.</p>
+      <a href="#" class="btn-cta">Começar Agora →</a>
+    </section>
+
+    <section class="secao">
+      <h2>Por que escolher o MeuProduto?</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">🚀</div>
+          <h3>Ultra Rápido</h3>
+          <p>Processa tudo em milissegundos...</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>Focado em Você</h3>
+          <p>Interface pensada para o usuário...</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💡</div>
+          <h3>Inteligente</h3>
+          <p>Aprende com o seu uso...</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© 2025 MeuProduto. Todos os direitos reservados.</p>
+    </footer>
+
+    SCRIPT para trocar o tema:
+    <script>
+      function trocarTema() {
+        const html = document.documentElement; // pega o <html>
+        if (html.getAttribute('data-theme') === 'alternativo') {
+          html.removeAttribute('data-theme');
+        } else {
+          html.setAttribute('data-theme', 'alternativo');
+        }
+      }
+    </script>
+
+    REQUISITOS CSS (usando var() em TUDO):
+    - body: background: var(--cor-fundo); color: var(--cor-texto)
+    - body: transition: background 0.4s, color 0.4s (troca suave!)
+    - .hero: background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria))
+    - .card: background: var(--cor-fundo-card); box-shadow: var(--sombra)
+    - .btn-cta: background: var(--cor-accent) ou branco
+    - TODOS os valores de cor devem usar var(), nunca valores fixos!
+
+    💡 Dica: Defina --radius uma vez em :root e use em todos os cards/botões.
+       No tema alternativo você pode mudar para 4px para ter visual diferente!
+
+    💡 Dica: A transition no body faz a troca de tema ter animação suave.
+       Experimente remover e ver a diferença (troca instantânea vs suave).
+    ============================================================
+  -->
+
+  <!-- SEU CÓDIGO AQUI -->
+
+  <script>
+    function trocarTema() {
+      const html = document.documentElement;
+      if (html.getAttribute('data-theme') === 'alternativo') {
+        html.removeAttribute('data-theme');
+      } else {
+        html.setAttribute('data-theme', 'alternativo');
+      }
+    }
+  </script>
+
+</body>
+</html>

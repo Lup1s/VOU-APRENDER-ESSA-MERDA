@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 06 — Layout com Flexbox</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      color: #333;
+    }
+
+    /* === HEADER === */
+    /* .site-header { } */
+    /* .logo { } */
+    /* .header-nav { } */
+    /* .header-nav a { } */
+
+    /* === WRAPPER PRINCIPAL (Sidebar + Conteúdo) === */
+    /* .site-wrapper { } */
+
+    /* === SIDEBAR === */
+    /* .sidebar { } */
+    /* .sidebar h2 { } */
+    /* .sidebar ul { } */
+    /* .sidebar ul li { } */
+    /* .sidebar ul li a { } */
+    /* .sidebar ul li a:hover { } */
+
+    /* === ÁREA DE CONTEÚDO === */
+    /* .site-content { } */
+
+    /* === CARTÕES DE CONTEÚDO === */
+    /* .content-card { } */
+    /* .content-card h2 { } */
+    /* .content-card p { } */
+
+    /* === FOOTER === */
+    /* .site-footer { } */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 06 — Layout de Página com Sidebar e Flexbox
+    Nível: Intermediário
+    Tema: Flexbox, flex: 0 0 fixo, flex: 1, layout estrutural
+    ============================================================
+
+    Crie um LAYOUT DE PÁGINA COMPLETO usando apenas Flexbox.
+    A página deve ter: Header, (Sidebar + Conteúdo), Footer.
+
+    ESTRUTURA HTML:
+
+    ┌─────────────────────────────────────────────┐
+    │               HEADER (100% largura)         │
+    │  [Logo]              [link] [link] [link]   │
+    └─────────────────────────────────────────────┘
+    ┌──────────────────┬──────────────────────────┐
+    │  SIDEBAR         │   CONTEÚDO PRINCIPAL     │
+    │  (260px fixo)    │   (ocupa o restante)     │
+    │                  │                          │
+    │  Menu de         │  Card 1                  │
+    │  Navegação       │  Card 2                  │
+    │                  │  Card 3                  │
+    └──────────────────┴──────────────────────────┘
+    ┌─────────────────────────────────────────────┐
+    │             FOOTER (100% largura)           │
+    └─────────────────────────────────────────────┘
+
+    ESTRUTURA COMPLETA:
+
+    <header class="site-header">
+      <span class="logo">⚡ MeuSite</span>
+      <nav class="header-nav">
+        <a href="#">Início</a>
+        <a href="#">Artigos</a>
+        <a href="#">Sobre</a>
+        <a href="#">Contato</a>
+      </nav>
+    </header>
+
+    <div class="site-wrapper">
+      <aside class="sidebar">
+        <h2>Categorias</h2>
+        <ul>
+          <li><a href="#">Tecnologia</a></li>
+          <li><a href="#">Design</a></li>
+          <li><a href="#">Programação</a></li>
+          <li><a href="#">Carreira</a></li>
+          <li><a href="#">Outros</a></li>
+        </ul>
+      </aside>
+
+      <main class="site-content">
+        <article class="content-card">
+          <h2>Título do Artigo 1</h2>
+          <p>Descrição...</p>
+        </article>
+        <!-- mais 2 cards -->
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <p>&copy; 2025 MeuSite. Todos os direitos reservados.</p>
+    </footer>
+
+    REQUISITOS CSS:
+
+    .site-header:
+    - display: flex; justify-content: space-between; align-items: center
+    - padding; background escuro; color branco
+
+    .header-nav a:
+    - color branco; text-decoration none; margin-left
+    - :hover → sublinhado ou cor diferente
+
+    .site-wrapper:
+    - display: flex          ← ESSENCIAL para sidebar+conteúdo ficarem lado a lado
+    - min-height: 100vh (ou um valor fixo grande)
+    - max-width e margin: 0 auto
+
+    .sidebar:
+    - flex: 0 0 260px        ← NÃO CRESCE, NÃO ENCOLHE, sempre 260px
+    - background branco ou levemente acinzentado
+    - padding; border-right
+
+    .site-content:
+    - flex: 1                ← OCUPA TODO O ESPAÇO RESTANTE
+    - padding
+
+    .content-card:
+    - background branco; padding; border-radius
+    - margin-bottom para separar os cards
+    - box-shadow suave
+
+    .site-footer:
+    - text-align: center; padding; background escuro; color branco
+
+    💡 O segredo do Flexbox aqui é:
+       sidebar tem flex: 0 0 260px → "não cresça, não encolha, tenha 260px"
+       content tem flex: 1        → "pegue todo o espaço que sobrar"
+    ============================================================
+  -->
+
+  <!-- SEU CÓDIGO AQUI -->
+
+</body>
+</html>

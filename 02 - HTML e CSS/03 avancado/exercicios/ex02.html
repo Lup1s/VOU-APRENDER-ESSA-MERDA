@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 02 Avançado — Layout de Revista com Grid Areas</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, serif;
+      background: #f5f5f0;
+    }
+
+    /* === LAYOUT PRINCIPAL (Grid Areas) === */
+    /* .revista-layout { } */
+
+    /* === CADA ÁREA NOMEADA === */
+    /* .area-header { grid-area: header; } */
+    /* .area-destaque { grid-area: destaque; } */
+    /* .area-secundario { grid-area: secundario; } */
+    /* .area-sidebar { grid-area: sidebar; } */
+    /* .area-galeria { grid-area: galeria; } */
+    /* .area-footer { grid-area: footer; } */
+
+    /* === ESTILOS DAS ÁREAS === */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 02 (AVANÇADO) — Layout de Revista com Grid Areas
+    Nível: Avançado
+    Tema: grid-template-areas, grid-area, layout editorial
+    ============================================================
+
+    grid-template-areas é uma das features mais poderosas do Grid.
+    Ela permite DESENHAR o layout com texto no CSS!
+
+    COMO FUNCIONA:
+    ══════════════
+    No CSS:
+    .container {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: auto;
+      grid-template-areas:
+        "header  header"
+        "artigo  sidebar"
+        "footer  footer";
+    }
+
+    .header  { grid-area: header; }
+    .artigo  { grid-area: artigo; }
+    .sidebar { grid-area: sidebar; }
+    .footer  { grid-area: footer; }
+
+    → O CSS literalmente descreve onde cada parte fica!
+    → Cada palavra entre aspas é uma célula da grade
+    → Palavras iguais se fundem em uma área só
+    → Um ponto . indica célula vazia
+
+    LAYOUT A CRIAR — Página de Revista:
+    ══════════════════════════════════════
+
+    ┌─────────────────────────────────────────────┐
+    │              HEADER / NAVBAR                │  ← 100% largura
+    ├──────────────────────────┬──────────────────┤
+    │                          │  Artigo 2        │
+    │  ARTIGO DESTAQUE         ├──────────────────┤
+    │  (imagem grande + título │  Artigo 3        │
+    │   e texto de abertura)   ├──────────────────┤
+    │                          │  Artigo 4        │
+    ├───────────┬──────────────┴──────────────────┤
+    │  SIDEBAR  │         GALERIA                 │
+    │           │  (3 fotos em mini-grid)         │
+    └───────────┴─────────────────────────────────┘
+    │              FOOTER                         │
+    └─────────────────────────────────────────────┘
+
+    CSS DA GRADE:
+    .revista-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr 300px;
+      grid-template-rows: 70px auto auto 60px;
+      grid-template-areas:
+        "header    header    header"
+        "destaque  secundario sidebar"
+        "galeria   galeria   sidebar"
+        "footer    footer    footer";
+      min-height: 100vh;
+      gap: 2px;
+      background: #333; ← o fundo cinza fica nas lacunas do gap
+    }
+
+    ÁREAS:
+    .area-header    { grid-area: header; }
+    .area-destaque  { grid-area: destaque; }
+    .area-secundario { grid-area: secundario; }
+    .area-sidebar   { grid-area: sidebar; }
+    .area-galeria   { grid-area: galeria; }
+    .area-footer    { grid-area: footer; }
+
+    CONTEÚDO DE CADA ÁREA:
+
+    HEADER:
+    - Logo do jornal/revista (texto grande)
+    - Data atual
+    - Links: Política | Economia | Esporte | Cultura
+    - background escuro ou cor da publicação
+
+    ARTIGO DESTAQUE (.area-destaque):
+    - Imagem de fundo (background-image) cobrindo toda a área
+    - Gradiente escuro por baixo do texto
+    - Tag de categoria (ex: "POLÍTICA")
+    - Título grande (h1 ou h2)
+    - Trecho do texto
+    - "Leia mais →"
+    - color branco (texto sobre a imagem escurecida)
+
+    ARTIGO SECUNDÁRIO (.area-secundario):
+    - 3 mini-artigos em coluna (Flexbox direction: column + gap)
+    - Cada um com: imagem pequena + categoria + título + trecho
+    - Separador entre eles (border-bottom)
+
+    SIDEBAR (.area-sidebar):
+    - "Mais Lidas" (top 5 artigos com número)
+    - Ou "Clima" (widget fictício)
+    - Ou "Anúncio" (caixa colorida)
+    - background levemente diferente
+
+    GALERIA (.area-galeria):
+    - Título da seção: "Fotografia"
+    - 3 fotos do Picsum em display: grid; grid-template-columns: repeat(3, 1fr)
+    - Legenda curta abaixo de cada foto
+
+    FOOTER:
+    - Créditos, links secundários, copyright
+
+    ESTILOS GERAIS:
+    - Todas as áreas: background branco (ou cor suave)
+    - overflow: hidden para as imagens
+    - Fontes: serifada (Georgia) para textos longos, sans-serif para UI
+
+    💡 Dica: O "truque" do fundo cinza nas lacunas é colocar
+       background escuro no .revista-layout e gap: 2px.
+       Cada área tem seu próprio background branco, e o cinza
+       do layout pai aparece apenas nos gaps!
+    ============================================================
+  -->
+
+  <div class="revista-layout">
+
+    <!-- HEADER -->
+    <header class="area-header">
+      <!-- SEU CÓDIGO AQUI -->
+    </header>
+
+    <!-- ARTIGO DESTAQUE -->
+    <article class="area-destaque">
+      <!-- SEU CÓDIGO AQUI -->
+    </article>
+
+    <!-- ARTIGOS SECUNDÁRIOS -->
+    <section class="area-secundario">
+      <!-- SEU CÓDIGO AQUI — 3 mini-artigos -->
+    </section>
+
+    <!-- SIDEBAR -->
+    <aside class="area-sidebar">
+      <!-- SEU CÓDIGO AQUI -->
+    </aside>
+
+    <!-- GALERIA -->
+    <section class="area-galeria">
+      <!-- SEU CÓDIGO AQUI -->
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="area-footer">
+      <!-- SEU CÓDIGO AQUI -->
+    </footer>
+
+  </div>
+
+</body>
+</html>

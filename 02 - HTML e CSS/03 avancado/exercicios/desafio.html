@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO META TAGS (complete conforme o ex08) -->
+  <title>Meu Portfólio | Desenvolvedor Frontend</title>
+  <meta name="description" content="Portfólio de [Seu Nome] — desenvolvedor frontend apaixonado por CSS e acessibilidade.">
+  <meta property="og:title" content="Portfólio | Desenvolvedor Frontend">
+  <meta property="og:description" content="Veja meus projetos e habilidades em HTML, CSS e JavaScript.">
+  <meta property="og:type" content="website">
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS EXTERNO -->
+  <link rel="stylesheet" href="desafio-portfolio.css">
+</head>
+<body>
+
+  <!--
+    ============================================================
+    DESAFIO FINAL (AVANÇADO) — Portfólio Profissional Completo
+    Nível: Avançado
+    Tema: TUDO do módulo avançado integrado em um projeto real
+    ============================================================
+
+    Este é o maior desafio do módulo HTML e CSS!
+    Você vai construir um portfólio profissional aplicando
+    TODOS os conceitos aprendidos no nível avançado.
+
+    ════════════════════════════════════════════════════════════
+    REQUISITOS OBRIGATÓRIOS — Checklist Final
+    ════════════════════════════════════════════════════════════
+
+    CSS Grid:
+    □ Seção de projetos usa CSS Grid com auto-fill/minmax
+    □ Seção de habilidades usa Grid com grid-template-areas
+    □ Pelo menos uma grid com itens de tamanhos diferentes (span)
+
+    Responsividade:
+    □ Funciona bem em mobile (< 768px)
+    □ Funciona bem em tablet (768px - 1023px)
+    □ Funciona bem em desktop (1024px+)
+    □ Abordagem mobile-first (base = mobile, @media min-width)
+
+    Animações:
+    □ Animação de entrada nos cards (keyframes)
+    □ Spinner no botão de contato ao "enviar"
+    □ Efeito hover suave em todos os elementos clicáveis
+
+    Tipografia Fluida:
+    □ Título hero usa clamp()
+    □ Padding das seções usa clamp()
+    □ Parágrafos com max-width em ch
+
+    Acessibilidade:
+    □ Skip link no início
+    □ Todos os ícones têm aria-label
+    □ Foco visível (:focus-visible) estilizado
+    □ Contraste de cores adequado (4.5:1 mínimo)
+    □ HTML semântico correto
+
+    Dark Mode:
+    □ data-theme="dark" funcional
+    □ prefers-color-scheme respeitado na inicialização
+    □ Botão de toggle com ícone ☀️/🌙
+    □ Transição suave entre temas
+
+    BEM:
+    □ Todos os componentes seguem nomenclatura BEM
+    □ Sem !important no CSS
+    □ Sem IDs para estilização
+    □ CSS organizado em seções comentadas
+
+    ════════════════════════════════════════════════════════════
+    ESTRUTURA DA PÁGINA (7 seções)
+    ════════════════════════════════════════════════════════════
+
+    1. <a href="#main" class="skip-link">Pular para conteúdo</a>
+    2. <nav class="navbar"> — Fixa, com toggle dark mode
+    3. <section class="hero"> — Apresentação com animação de entrada
+    4. <section class="projetos"> — Grid de projetos
+    5. <section class="habilidades"> — Skills com barras de progresso
+    6. <section class="contato"> — Formulário de contato acessível
+    7. <footer class="footer"> — Links e copyright
+
+    ════════════════════════════════════════════════════════════
+    DETALHES DE CADA SEÇÃO
+    ════════════════════════════════════════════════════════════
+
+    1. NAVBAR:
+    <nav class="navbar" role="navigation" aria-label="Navegação principal">
+      <a href="#main" class="navbar__logo">
+        <span aria-hidden="true">👨‍💻</span> Seu Nome
+      </a>
+      <ul class="navbar__links" role="list">
+        <li><a href="#projetos" class="navbar__link">Projetos</a></li>
+        <li><a href="#habilidades" class="navbar__link">Habilidades</a></li>
+        <li><a href="#contato" class="navbar__link">Contato</a></li>
+      </ul>
+      <button class="navbar__tema-btn" id="btn-tema" aria-label="Ativar tema escuro">
+        🌙
+      </button>
+    </nav>
+
+    2. HERO:
+    <section class="hero" id="main">
+      <div class="hero__conteudo">
+        <p class="hero__label">Olá, eu sou</p>
+        <h1 class="hero__titulo">[Seu Nome]</h1>
+        <p class="hero__cargo">Desenvolvedor Frontend</p>
+        <p class="hero__descricao">
+          Apaixonado por criar interfaces bonitas, acessíveis e responsivas.
+        </p>
+        <div class="hero__acoes">
+          <a href="#projetos" class="button button--primary button--large">
+            Ver Projetos
+          </a>
+          <a href="#contato" class="button button--outline button--large">
+            Falar Comigo
+          </a>
+        </div>
+        <div class="hero__links-sociais">
+          <a href="#" aria-label="GitHub">
+            <span aria-hidden="true">⬡</span> GitHub
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <span aria-hidden="true">in</span> LinkedIn
+          </a>
+        </div>
+      </div>
+      <div class="hero__imagem" aria-hidden="true">
+        <!-- Avatar/foto ou elemento decorativo -->
+        <div class="hero__avatar">
+          <!-- Sua foto ou um emoji grande -->
+          <span class="hero__avatar-emoji">👨‍💻</span>
+        </div>
+      </div>
+    </section>
+
+    3. PROJETOS (Grid com auto-fill):
+    <section class="projetos section" id="projetos">
+      <div class="container">
+        <h2 class="section__titulo">Meus Projetos</h2>
+        <p class="section__subtitulo">Coisas que eu construí</p>
+        <div class="projetos__grid">
+          <!-- 6 projetos usando .projeto-card (BEM) -->
+          <article class="projeto-card projeto-card--destaque">
+            <!-- card com destaque (span 2 colunas no grid) -->
+            <div class="projeto-card__imagem">
+              <img src="https://picsum.photos/seed/p1/800/500" 
+                   alt="Screenshot do projeto 1"
+                   width="800" height="500" loading="lazy">
+              <div class="projeto-card__overlay" aria-hidden="true">
+                <a href="#" class="button button--primary" tabindex="-1">
+                  Ver Projeto →
+                </a>
+              </div>
+            </div>
+            <div class="projeto-card__info">
+              <div class="projeto-card__tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <h3 class="projeto-card__titulo">Nome do Projeto Principal</h3>
+              <p class="projeto-card__descricao">
+                Descrição do projeto mais importante...
+              </p>
+              <div class="projeto-card__acoes">
+                <a href="#" class="button button--primary button--small"
+                   aria-label="Ver projeto Nome do Projeto ao vivo">
+                  🚀 Demo
+                </a>
+                <a href="#" class="button button--ghost button--small"
+                   aria-label="Ver código do Nome do Projeto no GitHub">
+                  ⬡ Código
+                </a>
+              </div>
+            </div>
+          </article>
+          <!-- Mais 5 projeto-cards normais -->
+        </div>
+      </div>
+    </section>
+
+    4. HABILIDADES (Grid areas + barras animadas):
+    <section class="habilidades section" id="habilidades">
+      <div class="container">
+        <h2 class="section__titulo">Habilidades</h2>
+        <div class="habilidades__grid">
+          <div class="habilidade-grupo">
+            <h3>Frontend</h3>
+            <!-- Barra de progresso para cada skill -->
+            <div class="skill">
+              <div class="skill__header">
+                <span class="skill__nome">HTML & CSS</span>
+                <span class="skill__nivel">90%</span>
+              </div>
+              <div class="skill__barra" role="progressbar"
+                   aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"
+                   aria-label="HTML e CSS: 90%">
+                <div class="skill__fill" style="--largura: 90%"></div>
+              </div>
+            </div>
+            <!-- Mais skills -->
+          </div>
+          <!-- Mais grupos de habilidades -->
+        </div>
+      </div>
+    </section>
+
+    5. CONTATO (Formulário acessível):
+    <section class="contato section" id="contato">
+      <div class="container">
+        <h2 class="section__titulo">Vamos Conversar?</h2>
+        <form class="contato__form" novalidate>
+          <div class="form__campo">
+            <label class="form__label" for="nome">
+              Nome <span aria-hidden="true" class="form__obrigatorio">*</span>
+              <span class="sr-only">(obrigatório)</span>
+            </label>
+            <input class="form__input" type="text" id="nome" name="nome"
+                   autocomplete="name" aria-required="true"
+                   placeholder="Seu nome completo">
+          </div>
+          <div class="form__campo">
+            <label class="form__label" for="email">
+              E-mail <span aria-hidden="true" class="form__obrigatorio">*</span>
+              <span class="sr-only">(obrigatório)</span>
+            </label>
+            <input class="form__input" type="email" id="email" name="email"
+                   autocomplete="email" aria-required="true"
+                   placeholder="seu@email.com">
+          </div>
+          <div class="form__campo">
+            <label class="form__label" for="mensagem">Mensagem</label>
+            <textarea class="form__input form__textarea" id="mensagem"
+                      name="mensagem" rows="5"
+                      placeholder="Conta um pouco sobre seu projeto...">
+            </textarea>
+          </div>
+          <button type="submit" class="button button--primary button--large button--full">
+            <span class="btn-texto">Enviar Mensagem 🚀</span>
+            <span class="btn-spinner sr-only" aria-live="polite">Enviando...</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    ════════════════════════════════════════════════════════════
+    ARQUIVO desafio-portfolio.css — ORGANIZE ASSIM:
+    ════════════════════════════════════════════════════════════
+
+    /* 1. RESET & BASE */
+    /* 2. VARIÁVEIS (tema claro e escuro) */
+    /* 3. ACESSIBILIDADE (sr-only, skip-link, focus-visible) */
+    /* 4. TIPOGRAFIA */
+    /* 5. LAYOUT (container, section, grid utilitários) */
+    /* 6. ANIMAÇÕES (@keyframes) */
+    /* 7. COMPONENTES */
+    /*    - Buttons */
+    /*    - Tags */
+    /*    - Skill bars */
+    /*    - Form fields */
+    /* 8. SEÇÕES */
+    /*    - Navbar */
+    /*    - Hero */
+    /*    - Projetos */
+    /*    - Habilidades */
+    /*    - Contato */
+    /*    - Footer */
+    /* 9. MEDIA QUERIES */
+
+    CSS CRÍTICO PARA AS ANIMAÇÕES:
+
+    @keyframes entrar-esquerda {
+      from { opacity: 0; transform: translateX(-40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes entrar-direita {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes entrar-baixo {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes crescer-barra {
+      from { width: 0; }
+      to   { width: var(--largura); }
+    }
+
+    .hero__conteudo { animation: entrar-esquerda 0.7s ease forwards; }
+    .hero__imagem   { animation: entrar-direita  0.7s ease forwards; }
+    .projeto-card   { animation: entrar-baixo    0.5s ease forwards;
+                      opacity: 0;  /* começa invisível */ }
+
+    .projeto-card:nth-child(1) { animation-delay: 0s; }
+    .projeto-card:nth-child(2) { animation-delay: 0.1s; }
+    .projeto-card:nth-child(3) { animation-delay: 0.2s; }
+    ...
+
+    .skill__fill {
+      width: 0;
+      animation: crescer-barra 1s ease forwards;
+      animation-delay: 0.5s; /* espera a página carregar */
+    }
+
+    ════════════════════════════════════════════════════════════
+    JAVASCRIPT (cole no final do body)
+    ════════════════════════════════════════════════════════════
+    - Dark mode toggle (mesmo código do ex09)
+    - Smooth scroll para as âncoras
+    - Efeito no botão de envio do formulário (spinner)
+
+    ============================================================
+  -->
+
+  <!-- SKIP LINK -->
+  <a href="#main" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Navegação principal">
+    <!-- SEU CÓDIGO AQUI -->
+  </nav>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <!-- SEU CÓDIGO AQUI -->
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="projetos section" id="projetos">
+      <!-- SEU CÓDIGO AQUI -->
+    </section>
+
+    <!-- HABILIDADES -->
+    <section class="habilidades section" id="habilidades">
+      <!-- SEU CÓDIGO AQUI -->
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contato section" id="contato">
+      <!-- SEU CÓDIGO AQUI -->
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <!-- SEU CÓDIGO AQUI -->
+  </footer>
+
+  <script>
+    /* === DARK MODE TOGGLE === */
+    const html = document.documentElement;
+    const btnTema = document.getElementById('btn-tema');
+
+    if (btnTema) {
+      const prefereEscuro = window.matchMedia('(prefers-color-scheme: dark)');
+      const temaSalvo = localStorage.getItem('portfolio-tema');
+
+      function aplicarTema(tema) {
+        html.setAttribute('data-theme', tema);
+        btnTema.textContent = tema === 'dark' ? '☀️' : '🌙';
+        btnTema.setAttribute('aria-label',
+          tema === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'
+        );
+      }
+
+      aplicarTema(temaSalvo || (prefereEscuro.matches ? 'dark' : 'light'));
+
+      btnTema.addEventListener('click', () => {
+        const novo = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        aplicarTema(novo);
+        localStorage.setItem('portfolio-tema', novo);
+      });
+    }
+
+    /* === SMOOTH SCROLL === */
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const alvo = document.querySelector(link.getAttribute('href'));
+        if (alvo) {
+          e.preventDefault();
+          alvo.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    /* === EFEITO ENVIO DO FORMULÁRIO === */
+    const form = document.querySelector('.contato__form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('[type="submit"]');
+        const texto = btn.querySelector('.btn-texto');
+        const spinner = btn.querySelector('.btn-spinner');
+        
+        btn.disabled = true;
+        if (texto) texto.textContent = 'Enviando...';
+        if (spinner) spinner.classList.remove('sr-only');
+
+        setTimeout(() => {
+          btn.disabled = false;
+          if (texto) texto.textContent = '✅ Mensagem Enviada!';
+          setTimeout(() => {
+            if (texto) texto.textContent = 'Enviar Mensagem 🚀';
+            if (spinner) spinner.classList.add('sr-only');
+          }, 3000);
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>

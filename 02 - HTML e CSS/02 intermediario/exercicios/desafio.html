@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desafio — Landing Page Completa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="desafio.css">
+</head>
+<body>
+
+  <!--
+    ============================================================
+    DESAFIO FINAL — Landing Page Completa
+    Nível: Intermediário
+    Tema: HTML semântico + CSS Variables + Flexbox + Position
+          Fixed + Pseudo-classes + Transitions + Google Fonts
+    ============================================================
+
+    Crie uma landing page profissional para um produto/serviço
+    fictício de sua escolha (app, curso, serviço, produto, etc.)
+
+    ════════════════════════════════════════════════════════════
+    ESTRUTURA OBRIGATÓRIA (7 seções)
+    ════════════════════════════════════════════════════════════
+
+    1. <nav> — Navbar fixa (position: fixed)
+    2. <section class="hero"> — Seção de destaque
+    3. <section class="features"> — Cards de funcionalidades
+    4. <section class="como-funciona"> — Passo a passo
+    5. <section class="depoimentos"> — Avaliações de clientes
+    6. <section class="cta"> — Chamada final para ação
+    7. <footer> — Rodapé com links e copyright
+
+    ════════════════════════════════════════════════════════════
+    VARIÁVEIS CSS OBRIGATÓRIAS (no :root do desafio.css)
+    ════════════════════════════════════════════════════════════
+    Você DEVE definir pelo menos estas variáveis:
+    --fonte-principal    (Inter, definida via Google Fonts)
+    --cor-primaria       (sua cor principal)
+    --cor-secundaria     (cor de destaque/accent)
+    --cor-fundo          (fundo geral)
+    --cor-fundo-alt      (fundo alternado de seções)
+    --cor-texto          (texto principal)
+    --cor-texto-fraco    (texto secundário/legendas)
+    --cor-branco         (#fff ou similar)
+    --sombra-suave       (box-shadow padrão)
+    --sombra-forte       (box-shadow no hover)
+    --radius             (border-radius padrão)
+    --transicao          (transition padrão, ex: all 0.3s ease)
+    --container-largura  (max-width do conteúdo, ex: 1200px)
+
+    ════════════════════════════════════════════════════════════
+    REQUISITOS TÉCNICOS (todos obrigatórios)
+    ════════════════════════════════════════════════════════════
+    ✅ HTML semântico (nav, main, section, header, footer, article)
+    ✅ CSS em arquivo externo (desafio.css)
+    ✅ Google Fonts — Inter (já conectada no <head>)
+    ✅ CSS Variables para 100% das cores e espaçamentos
+    ✅ Navbar com position: fixed + z-index alto
+    ✅ body com padding-top para compensar o fixed
+    ✅ Flexbox em pelo menos 4 lugares diferentes
+    ✅ flex-wrap nos cards de features e depoimentos
+    ✅ Efeito :hover com transition em pelo menos 3 elementos
+    ✅ :active em botões (efeito de pressionar)
+    ✅ Um elemento com position: relative + absolute
+    ✅ Links com :hover estilizado
+
+    ════════════════════════════════════════════════════════════
+    DETALHES DE CADA SEÇÃO
+    ════════════════════════════════════════════════════════════
+
+    1. NAVBAR FIXA:
+    ┌────────────────────────────────────────────────────────┐
+    │ 🚀 NomeProduto     [Funcionalidades][Preço][Sobre]  [CTA]│
+    └────────────────────────────────────────────────────────┘
+    - background: white ou escuro, box-shadow suave
+    - Links com :hover
+    - Botão CTA com cor de destaque, :hover e :active
+
+    2. HERO (Destaque):
+    ┌────────────────────────────────────────────────────────┐
+    │                                                        │
+    │         Título principal impactante                    │
+    │         em até 2 linhas                                │
+    │                                                        │
+    │  Subtítulo explicando o produto em 1-2 frases          │
+    │                                                        │
+    │  [Começar Grátis →]  [Ver Demo]                        │
+    │                                                        │
+    └────────────────────────────────────────────────────────┘
+    - background: gradiente linear usando as variáveis
+    - Texto centralizado; título: 3rem+ bold
+    - Dois botões: primário (sólido) e secundário (outline)
+    - padding grande (120px vertical)
+
+    3. FEATURES (Cards de funcionalidades):
+    ┌──────────┐ ┌──────────┐ ┌──────────┐
+    │ emoji    │ │ emoji    │ │ emoji    │
+    │ Título   │ │ Título   │ │ Título   │
+    │ Descrição│ │ Descrição│ │ Descrição│
+    └──────────┘ └──────────┘ └──────────┘
+    - flex-wrap: wrap; gap
+    - Cada card: flex: 1 1 260px, hover sobe + sombra
+    - Mínimo 3 features, ideal 6
+
+    4. COMO FUNCIONA (Passo a passo):
+    [1] → [2] → [3]
+    Etapa 1   Etapa 2   Etapa 3
+    - 3 passos em Flexbox
+    - Número grande com background colorido (var(--cor-primaria))
+    - position: relative + ::after (ou div separadora) para a seta →
+
+    5. DEPOIMENTOS:
+    ┌──────────────────┐ ┌──────────────────┐
+    │ "Texto do dep..."│ │ "Texto do dep..."│
+    │  ⭐⭐⭐⭐⭐      │ │  ⭐⭐⭐⭐⭐      │
+    │  — Nome, Cargo   │ │  — Nome, Cargo   │
+    └──────────────────┘ └──────────────────┘
+    - 3-4 cards de depoimentos em Flexbox
+    - Cada card com aspas decorativas grandes (::before com "❝")
+    - Estrelas de avaliação (pode usar ⭐ ou caracteres Unicode)
+
+    6. CTA FINAL:
+    ┌────────────────────────────────────────────────────────┐
+    │         Pronto para começar?                           │
+    │         Crie sua conta grátis hoje                     │
+    │         [Criar Conta Grátis]                           │
+    └────────────────────────────────────────────────────────┘
+    - background: var(--cor-primaria) ou gradiente
+    - Texto branco, centralizado
+    - Um único botão grande e destaque
+
+    7. FOOTER:
+    ┌────────────────────────────────────────────────────────┐
+    │ 🚀 NomeProduto    [GitHub] [Twitter] [LinkedIn]        │
+    │ © 2025 NomeProduto. Todos os direitos reservados.      │
+    └────────────────────────────────────────────────────────┘
+    - display: flex; justify-content: space-between
+    - background escuro; color branco
+
+    ════════════════════════════════════════════════════════════
+    DICAS DE ORGANIZAÇÃO DO desafio.css
+    ════════════════════════════════════════════════════════════
+    Organize o arquivo CSS em seções com comentários:
+    /* === RESET & BASE === */
+    /* === VARIÁVEIS === */
+    /* === TIPOGRAFIA === */
+    /* === LAYOUT UTILITÁRIOS === */
+    /* === NAVBAR === */
+    /* === HERO === */
+    /* === FEATURES === */
+    /* === COMO FUNCIONA === */
+    /* === DEPOIMENTOS === */
+    /* === CTA === */
+    /* === FOOTER === */
+
+    ════════════════════════════════════════════════════════════
+    CHECKLIST ANTES DE ENTREGAR
+    ════════════════════════════════════════════════════════════
+    □ Navbar está fixa ao rolar?
+    □ Hero tem gradiente com variáveis CSS?
+    □ Cards de features têm hover com transition?
+    □ Pelo menos um :active em botão funciona?
+    □ Font-family está usando var(--fonte-principal)?
+    □ Não há valores de cor fixos (tudo usa var())?
+    □ Página funciona bem em telas menores (tente reduzir a janela)?
+
+    💡 Dica final: Não tente fazer tudo perfeito de uma vez.
+       Crie primeiro a estrutura HTML completa → depois o CSS
+       básico (cores, fontes, layout) → depois os detalhes
+       (hover, transições, sombras).
+    ============================================================
+  -->
+
+  <!-- NAVBAR -->
+  <!-- SEU CÓDIGO AQUI -->
+
+  <main>
+    <!-- HERO -->
+    <!-- SEU CÓDIGO AQUI -->
+
+    <!-- FEATURES -->
+    <!-- SEU CÓDIGO AQUI -->
+
+    <!-- COMO FUNCIONA -->
+    <!-- SEU CÓDIGO AQUI -->
+
+    <!-- DEPOIMENTOS -->
+    <!-- SEU CÓDIGO AQUI -->
+
+    <!-- CTA FINAL -->
+    <!-- SEU CÓDIGO AQUI -->
+  </main>
+
+  <!-- FOOTER -->
+  <!-- SEU CÓDIGO AQUI -->
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <!--
+    ============================================================
+    EXERCÍCIO 08 (AVANÇADO) — SEO e Meta Tags
+    Nível: Avançado
+    Tema: meta tags, Open Graph, Twitter Cards, canonical,
+          structured data (JSON-LD), performance hints
+    ============================================================
+
+    A maioria deste exercício está no <head>!
+    O SEO não é visual — é o que os motores de busca e
+    redes sociais "enxergam" quando acessam sua página.
+
+    COMPLETE TODAS AS META TAGS ABAIXO.
+    ============================================================
+  -->
+
+  <!-- ═══════════════════════════════════════════════════════
+       BLOCO 1 — META TAGS ESSENCIAIS
+       (Toda página precisa ter estas)
+       ═══════════════════════════════════════════════════════ -->
+
+  <!-- viewport — controla o zoom em dispositivos móveis -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- charset — define a codificação de caracteres (sempre UTF-8) -->
+  <!-- (já definido acima) -->
+
+  <!-- description — aparece nos resultados de busca do Google -->
+  <!-- Máximo: 155-160 caracteres. Seja descritivo e inclua palavras-chave -->
+  <!-- <meta name="description" content="SEU TEXTO AQUI"> -->
+
+  <!-- keywords — atualmente ignorado pelo Google, mas alguns usam -->
+  <!-- <meta name="keywords" content="palavra1, palavra2, palavra3"> -->
+
+  <!-- robots — instrui os robôs de busca -->
+  <!-- index = pode indexar | follow = pode seguir links -->
+  <!-- <meta name="robots" content="index, follow"> -->
+
+  <!-- author — nome do autor da página -->
+  <!-- <meta name="author" content="SEU NOME"> -->
+
+  <!-- ═══════════════════════════════════════════════════════
+       BLOCO 2 — TÍTULO DA PÁGINA
+       Formato ideal: "Título da Página | Nome do Site"
+       Máximo: 60 caracteres (Google trunca o resto)
+       ═══════════════════════════════════════════════════════ -->
+  <title>Exercício 08 — SEO e Meta Tags | Meu Estudo CSS</title>
+
+  <!-- ═══════════════════════════════════════════════════════
+       BLOCO 3 — OPEN GRAPH (og:)
+       Controla como a página aparece ao ser compartilhada
+       no Facebook, WhatsApp, LinkedIn, Discord, etc.
+       ═══════════════════════════════════════════════════════
+
+       Quando você cola um link no WhatsApp e aparece uma
+       "preview" com imagem e título → é o Open Graph!
+
+       SUBSTITUA os valores abaixo por conteúdo real:
+  -->
+  <!-- <meta property="og:type"        content="website"> -->
+  <!-- <meta property="og:url"         content="https://seu-site.com/pagina"> -->
+  <!-- <meta property="og:title"       content="Título que aparece no compartilhamento"> -->
+  <!-- <meta property="og:description" content="Descrição que aparece no compartilhamento"> -->
+  <!-- <meta property="og:image"       content="https://seu-site.com/imagem-1200x630.jpg"> -->
+  <!-- <meta property="og:image:width" content="1200"> -->
+  <!-- <meta property="og:image:height" content="630"> -->
+  <!-- <meta property="og:locale"      content="pt_BR"> -->
+  <!-- <meta property="og:site_name"   content="Nome do Site"> -->
+
+  <!-- ═══════════════════════════════════════════════════════
+       BLOCO 4 — TWITTER CARDS
+       Semelhante ao Open Graph, mas específico para o Twitter/X.
+       ═══════════════════════════════════════════════════════ -->
+  <!-- <meta name="twitter:card"        content="summary_large_image"> -->
+  <!-- <meta name="twitter:site"        content="@seu_usuario"> -->
+  <!-- <meta name="twitter:title"       content="Título para o Twitter"> -->
+  <!-- <meta name="twitter:description" content="Descrição para o Twitter"> -->
+  <!-- <meta name="twitter:image"       content="https://seu-site.com/imagem.jpg"> -->
+
+  <!-- ═══════════════════════════════════════════════════════
+       BLOCO 5 — CANONICAL URL
+       Indica a URL "oficial" da página para evitar conteúdo
+       duplicado (ex: com e sem www, http e https)
+       ═══════════════════════════════════════════════════════ -->
+  <!-- <link rel="canonical" href="https://www.seu-site.com/pagina-atual"> -->
+
+  <!-- ═══════════════════════════════════════════════════════
+       BLOCO 6 — FAVICON
+       O ícone pequeno que aparece na aba do navegador
+       ═══════════════════════════════════════════════════════ -->
+  <!-- Favicon padrão (ICO) -->
+  <!-- <link rel="icon" href="/favicon.ico" sizes="any"> -->
+
+  <!-- Favicon moderno (SVG - recomendado) -->
+  <!-- <link rel="icon" href="/favicon.svg" type="image/svg+xml"> -->
+
+  <!-- Para Apple devices (iPhone/iPad) -->
+  <!-- <link rel="apple-touch-icon" href="/apple-touch-icon.png"> -->
+
+  <!-- ═══════════════════════════════════════════════════════
+       BLOCO 7 — PERFORMANCE HINTS
+       Instruções para o navegador carregar recursos mais rápido
+       ═══════════════════════════════════════════════════════
+
+       preconnect → estabelece conexão antecipada com servidor externo
+       Usar para: Google Fonts, CDNs, APIs que você vai usar
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- preload → pré-carrega recursos críticos (fontes, imagens hero) -->
+  <!-- <link rel="preload" href="/fonte-principal.woff2" as="font" type="font/woff2" crossorigin> -->
+  <!-- <link rel="preload" href="/hero-image.jpg" as="image"> -->
+
+  <!-- ═══════════════════════════════════════════════════════
+       BLOCO 8 — CSS
+       ═══════════════════════════════════════════════════════ -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', Arial, sans-serif; color: #333; line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    h1 { font-size: 2rem; margin-bottom: 8px; }
+    h2 { font-size: 1.3rem; margin: 32px 0 16px; color: #444; }
+    .bloco {
+      background: #f8f9fa; border: 1px solid #e0e0e0;
+      border-radius: 8px; padding: 20px; margin-bottom: 20px;
+    }
+    .bloco-titulo {
+      font-size: 0.8rem; font-weight: 700; color: #6c63ff;
+      text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px;
+    }
+    code {
+      background: #1e1e3f; color: #a8daff;
+      padding: 2px 8px; border-radius: 4px; font-size: .85rem;
+    }
+    pre {
+      background: #1e1e3f; color: #a8daff;
+      padding: 16px; border-radius: 8px; overflow-x: auto;
+      font-size: .85rem; line-height: 1.8;
+    }
+    .preview-card {
+      border: 1px solid #e0e0e0; border-radius: 12px;
+      overflow: hidden; max-width: 500px;
+      font-family: sans-serif;
+    }
+    .preview-img { width: 100%; height: 260px; object-fit: cover; background: linear-gradient(135deg, #6c63ff, #4ecdc4); }
+    .preview-body { padding: 12px; }
+    .preview-site { font-size: .75rem; color: #888; text-transform: uppercase; }
+    .preview-titulo { font-size: 1rem; font-weight: 700; margin: 4px 0; }
+    .preview-desc { font-size: .85rem; color: #555; }
+  </style>
+
+  <!-- ═══════════════════════════════════════════════════════
+       BLOCO 9 — STRUCTURED DATA (JSON-LD)
+       Dados estruturados que o Google usa para "rich results"
+       (resultados com estrelas, preços, etc. na busca)
+       ═══════════════════════════════════════════════════════ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Como usar meta tags para melhorar o SEO",
+    "description": "Guia completo sobre meta tags, Open Graph e Twitter Cards",
+    "author": {
+      "@type": "Person",
+      "name": "Seu Nome"
+    },
+    "datePublished": "2025-01-01",
+    "image": "https://seu-site.com/imagem-artigo.jpg"
+  }
+  </script>
+
+</head>
+<body>
+
+  <!--
+    ============================================================
+    PARTE VISUAL DO EXERCÍCIO
+    ============================================================
+
+    Esta página tem dois objetivos:
+    1. Demonstrar as meta tags (no <head>)
+    2. Ter HTML semântico correto para SEO (no <body>)
+
+    HTML SEMÂNTICO PARA SEO:
+    ════════════════════════
+    O Google lê o HTML e usa a estrutura para entender o conteúdo.
+
+    ✅ Use h1 para o título principal (apenas UM por página!)
+    ✅ Use h2-h6 para sub-seções (hierarquia lógica)
+    ✅ Use <article> para conteúdo independente
+    ✅ Use <time datetime="2025-01-01">1 de janeiro de 2025</time>
+    ✅ Use alt em TODAS as imagens (Google também "lê" imagens)
+    ✅ Use <strong> para termos importantes (Google dá mais peso)
+    ✅ Use <a> com texto descritivo (não "clique aqui!")
+
+    IMAGENS PARA PERFORMANCE:
+    ═════════════════════════
+    <img src="foto.jpg"
+         alt="Descrição clara da imagem"
+         width="800"         ← defina SEMPRE para evitar layout shift
+         height="600"        ← defina SEMPRE para evitar layout shift
+         loading="lazy"      ← carrega só quando aparecer na tela
+         decoding="async">   ← decodifica sem bloquear o rendering
+
+    EXERCÍCIO: Crie o conteúdo da página abaixo.
+    Demonstre as meta tags com blocos explicativos e
+    crie um mockup de como o link aparece ao ser compartilhado.
+  -->
+
+  <div class="container">
+
+    <h1>🔍 SEO e Meta Tags</h1>
+    <p>Aprenda a configurar o <code>&lt;head&gt;</code> da sua página para
+    aparecer bem nos buscadores e nas redes sociais.</p>
+
+    <!-- SEÇÃO 1: Explicar cada grupo de meta tags -->
+    <h2>O que está no &lt;head&gt; desta página?</h2>
+    <!-- SEU CÓDIGO AQUI — crie .bloco para cada grupo explicando o que faz -->
+
+    <!-- SEÇÃO 2: Preview de como aparece no Google -->
+    <h2>Como aparece no Google</h2>
+    <!--
+      Crie um mockup do resultado de busca:
+      URL: https://meusite.com ›
+      [Título da Página | Nome do Site]
+      Descrição que você colocou na meta description...
+    -->
+    <!-- SEU CÓDIGO AQUI -->
+
+    <!-- SEÇÃO 3: Preview de como aparece ao compartilhar (Open Graph) -->
+    <h2>Como aparece ao compartilhar (Open Graph)</h2>
+    <!-- SEU CÓDIGO AQUI — use a .preview-card acima como base -->
+
+    <!-- SEÇÃO 4: Demonstração de imagem com atributos de performance -->
+    <h2>Imagem com Atributos de Performance</h2>
+    <!--
+      Crie uma imagem com:
+      - alt descritivo
+      - width e height definidos
+      - loading="lazy"
+      - decoding="async"
+    -->
+    <!-- SEU CÓDIGO AQUI -->
+
+  </div>
+
+</body>
+</html>

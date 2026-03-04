@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 10 Avançado — Nomenclatura BEM e Arquitetura CSS</title>
+  <style>
+    /* ═══════════════════════════════════════════════════════
+       ESTE EXERCÍCIO É DIFERENTE!
+       Ao contrário dos outros, aqui você vai REESCREVER um
+       CSS MAL ESCRITO usando BEM e boas práticas.
+       ═══════════════════════════════════════════════════════ */
+
+    /* === CSS RESET BÁSICO === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; } /* base para rem */
+
+    /* === VARIÁVEIS GLOBAIS === */
+    :root {
+      /* Defina aqui (não espalhe valores mágicos pelo código!) */
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       ESCREVA O CSS USANDO BEM ABAIXO
+       ═══════════════════════════════════════════════════════
+
+       BEM = Block__Element--Modifier
+
+       BLOCO: componente independente
+         .card { }
+         .navbar { }
+         .button { }
+
+       ELEMENTO: parte de um bloco (separado por __)
+         .card__title { }
+         .card__image { }
+         .navbar__logo { }
+         .navbar__link { }
+         .button__icon { }
+
+       MODIFICADOR: variação do bloco ou elemento (separado por --)
+         .card--featured { }     ← card em destaque
+         .card--dark { }         ← card escuro
+         .button--primary { }    ← botão primário
+         .button--large { }      ← botão grande
+         .navbar__link--active { }  ← link ativo
+
+       REGRAS DE OURO BEM:
+       1. Seletores NUNCA aninhados além de 1 nível (sem .card .title)
+       2. NUNCA use IDs para estilizar (#titulo) → use classes
+       3. NUNCA use !important
+       4. Cada classe é autoexplicativa (sem ".red", ".big")
+       5. Modificadores não existem sozinhos: sempre junto do bloco
+          ✅ class="button button--primary"
+          ❌ class="button--primary" (sem o "button" base)
+    */
+
+    /* === BLOCO: .card === */
+    /* .card { } */
+    /* .card__image { } */
+    /* .card__body { } */
+    /* .card__tag { } */
+    /* .card__title { } */
+    /* .card__text { } */
+    /* .card__footer { } */
+    /* .card__link { } */
+    /* .card--featured { }  ← MODIFICADOR: card em destaque */
+    /* .card--horizontal { }  ← MODIFICADOR: layout horizontal */
+
+    /* === BLOCO: .button === */
+    /* .button { }  ← estilos base de todos os botões */
+    /* .button--primary { } */
+    /* .button--secondary { } */
+    /* .button--danger { } */
+    /* .button--small { } */
+    /* .button--large { } */
+    /* .button--full { }  ← largura 100% */
+
+    /* === BLOCO: .navbar === */
+    /* .navbar { } */
+    /* .navbar__logo { } */
+    /* .navbar__nav { } */
+    /* .navbar__link { } */
+    /* .navbar__link--active { } */
+    /* .navbar__cta { } */
+
+    /* === BLOCO: .hero === */
+    /* .hero { } */
+    /* .hero__title { } */
+    /* .hero__subtitle { } */
+    /* .hero__actions { } */
+
+    /* === LAYOUT UTILITÁRIOS (único lugar onde atalhos são ok) === */
+    /* .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; } */
+    /* .section { padding: 60px 0; } */
+    /* .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; } */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 10 (AVANÇADO) — Nomenclatura BEM + Arquitetura CSS
+    Nível: Avançado
+    Tema: BEM methodology, CSS organization, naming conventions,
+          utilitários vs componentes, evitar !important
+    ============================================================
+
+    PARTE 1 — REESCREVA o HTML e CSS Ruins
+    ════════════════════════════════════════
+
+    CSS RUIM (Não faça assim! ❌):
+
+    #cabecalho { background: blue; padding: 20px; }
+    #cabecalho div { display: flex; }
+    #cabecalho div a { color: white; }
+    #cabecalho div a.ativo { font-weight: bold; border-bottom: 2px solid white; }
+    .card { background: white; padding: 20px; border-radius: 8px; }
+    .card .title { font-size: 1.2rem; }
+    .card .big { font-size: 1.5rem !important; }   ← !important = bug esperando para acontecer
+    .card.red { border-left: 4px solid red; }
+    .btn { padding: 8px 16px; cursor: pointer; }
+    .btn.azul { background: blue; color: white; }
+    .btn.verde { background: green; color: white; }
+    .btn.grande { padding: 16px 32px; font-size: 1.2rem; }
+
+    HTML RUIM:
+    <div id="cabecalho">
+      <div>
+        <a href="#" class="ativo">Home</a>
+        <a href="#">Sobre</a>
+      </div>
+    </div>
+    <div class="card">
+      <p class="title big">Título Grande</p>
+      <p>Texto normal</p>
+    </div>
+    <div class="card red">
+      <p class="title">Alerta!</p>
+    </div>
+    <button class="btn azul grande">Enviar</button>
+    <button class="btn verde">Confirmar</button>
+
+    ↓↓↓ REESCREVA USANDO BEM ↓↓↓
+
+    CSS BOM:
+    .navbar { background: blue; padding: 20px; }
+    .navbar__nav { display: flex; }
+    .navbar__link { color: white; text-decoration: none; }
+    .navbar__link--active { font-weight: bold; border-bottom: 2px solid white; }
+    .card { background: white; padding: 20px; border-radius: 8px; }
+    .card__title { font-size: 1.2rem; }
+    .card__title--grande { font-size: 1.5rem; }   ← sem !important!
+    .card--alerta { border-left: 4px solid red; }
+    .button { padding: 8px 16px; cursor: pointer; border: none; border-radius: 6px; }
+    .button--primary { background: blue; color: white; }
+    .button--success { background: green; color: white; }
+    .button--large { padding: 16px 32px; font-size: 1.2rem; }
+
+    HTML BOM:
+    <nav class="navbar">
+      <ul class="navbar__nav">
+        <li><a href="#" class="navbar__link navbar__link--active">Home</a></li>
+        <li><a href="#" class="navbar__link">Sobre</a></li>
+      </ul>
+    </nav>
+    <article class="card">
+      <h3 class="card__title card__title--grande">Título Grande</h3>
+      <p class="card__text">Texto normal</p>
+    </article>
+    <article class="card card--alerta">
+      <h3 class="card__title">Alerta!</h3>
+    </article>
+    <button class="button button--primary button--large">Enviar</button>
+    <button class="button button--success">Confirmar</button>
+
+    ════════════════════════════════════════════════════════
+    PARTE 2 — Crie a página de demonstração completa
+    ════════════════════════════════════════════════════════
+
+    Construa uma página que demonstre os componentes BEM:
+
+    SEÇÃO 1 — Sistema de Botões (todas as variações):
+    ┌──────────────────────────────────────────────────────┐
+    │ [Primário] [Secundário] [Perigo]                     │
+    │ [Primário Pequeno] [Secundário Médio] [Perigo Grande]│
+    │ [████████ Largura Total ████████████████████████]    │
+    └──────────────────────────────────────────────────────┘
+
+    SEÇÃO 2 — Sistema de Cards (todas as variações):
+    ┌──────────┐ ┌──────────┐ ┌──────────┐
+    │  Normal  │ │ Destaque │ │  Alerta  │
+    │  card    │ │  card--  │ │  card--  │
+    │          │ │ featured │ │  danger  │
+    └──────────┘ └──────────┘ └──────────┘
+    ┌──────────────────────────────────────┐
+    │  Card Horizontal  │  [Imagem]        │
+    │  card--horizontal │                  │
+    └──────────────────────────────────────┘
+
+    CSS DE ORGANIZAÇÃO — Ordem de declarações dentro de um bloco:
+    Use SEMPRE esta ordem (facilita leitura e manutenção):
+    .card {
+      1. display / position / top/right/bottom/left / z-index
+      2. width / height / min-max
+      3. flex/grid propriedades
+      4. margin / padding
+      5. background / border / border-radius
+      6. color / font-* / text-* / line-height
+      7. cursor / pointer-events / user-select
+      8. transition / animation
+      9. (overflow, visibility, opacity)
+    }
+
+    ARQUIVO DE COMPONENTES — Estrutura ideal de um CSS grande:
+    /*
+     * styles.css
+     *
+     * 1. RESET & BASE
+     * 2. VARIÁVEIS CSS
+     * 3. TIPOGRAFIA
+     * 4. LAYOUT (container, section, grid)
+     * 5. COMPONENTES
+     *    5.1 Botões
+     *    5.2 Cards
+     *    5.3 Forms
+     *    5.4 Navbar
+     *    5.5 Hero
+     *    5.6 Footer
+     * 6. UTILITÁRIOS (apenas para caso extremo: sr-only, hidden)
+     * 7. MEDIA QUERIES (no final ou perto de cada componente)
+     */
+
+    💡 Dica: Um dos maiores erros de iniciantes é usar muitos
+       seletores aninhados e !important. Com BEM, você raramente
+       precisa de qualquer dos dois!
+
+    💡 Dica 2: Ferramentas para verificar o CSS:
+       - CSS Validator: https://jigsaw.w3.org/css-validator/
+       - Stylelint: verifica convenções (disponível como extensão VS Code)
+    ============================================================
+  -->
+
+  <!-- NAVBAR -->
+  <!-- SEU CÓDIGO AQUI — usando .navbar, .navbar__link, .navbar__link--active -->
+
+  <main>
+
+    <!-- SEÇÃO: Sistema de Botões -->
+    <section class="section">
+      <div class="container">
+        <h2>Sistema de Botões (BEM)</h2>
+        <!-- SEU CÓDIGO AQUI — todos os .button com modificadores -->
+      </div>
+    </section>
+
+    <!-- SEÇÃO: Sistema de Cards -->
+    <section class="section">
+      <div class="container">
+        <h2>Sistema de Cards (BEM)</h2>
+        <div class="grid-3">
+          <!-- SEU CÓDIGO AQUI — .card com variações (featured, danger) -->
+        </div>
+        <!-- Card horizontal -->
+        <!-- SEU CÓDIGO AQUI — .card.card--horizontal -->
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

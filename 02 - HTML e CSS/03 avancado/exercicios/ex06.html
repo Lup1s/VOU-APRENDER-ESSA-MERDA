@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 06 Avançado — Tipografia Fluida com clamp()</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       DEMONSTRAÇÃO DE CADA FUNÇÃO
+       ═══════════════════════════════════════════════════ */
+
+    /* Seção 1: clamp() */
+    /* .titulo-fluido { font-size: clamp(1.5rem, 4vw, 3rem); } */
+
+    /* Seção 2: calc() */
+    /* .sidebar-calc { width: calc(100% - 300px); } */
+    /* .coluna-calc { width: calc(33.333% - 16px); } */
+
+    /* Seção 3: min() e max() */
+    /* .container-min { width: min(1200px, 100% - 40px); } */
+    /* .elemento-max { font-size: max(1rem, 2.5vw); } */
+
+    /* Seção 4: Unidades relativas */
+    /* rem = relativo ao font-size do <html> (padrão: 16px) */
+    /* em  = relativo ao font-size do ELEMENTO PAI */
+    /* vw  = 1% da largura da viewport */
+    /* vh  = 1% da altura da viewport */
+    /* ch  = largura do caractere "0" da fonte atual */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 06 (AVANÇADO) — Tipografia Fluida e Funções CSS
+    Nível: Avançado
+    Tema: clamp(), calc(), min(), max(), rem, em, vw, vh, ch
+    ============================================================
+
+    FUNÇÕES CSS — Por que usar?
+    ════════════════════════════
+    Funções como clamp(), calc(), min() e max() permitem criar
+    estilos DINÂMICOS que se adaptam sem precisar de media queries!
+
+    ════════════════════════════════════════════════════
+    FUNÇÃO 1 — clamp(mínimo, ideal, máximo)
+    ════════════════════════════════════════════════════
+    clamp(MIN, IDEAL, MAX)
+
+    → Se o valor ideal for menor que MIN, usa MIN
+    → Se o valor ideal for maior que MAX, usa MAX
+    → Caso contrário, usa o valor IDEAL
+
+    EXEMPLOS:
+    font-size: clamp(1rem, 2.5vw, 2rem);
+    ↑ Mínimo 1rem  ↑ Ideal: 2.5% da largura  ↑ Máximo 2rem
+    → Em telas pequenas: 1rem (não fica menor que isso)
+    → Em telas grandes: 2rem (não passa disso)
+    → No meio: cresce proporcional à tela (2.5vw)
+
+    padding: clamp(16px, 5vw, 80px);
+    → Padding que cresce com a tela, mas tem limites
+
+    width: clamp(300px, 50%, 800px);
+    → Container adaptável com min e max
+
+    ════════════════════════════════════════════════════
+    FUNÇÃO 2 — calc(expressão matemática)
+    ════════════════════════════════════════════════════
+    Permite MISTURAR unidades diferentes em cálculos!
+
+    EXEMPLOS:
+    width: calc(100% - 300px);
+    → 100% da largura disponível MENOS 300px fixos
+    → Ótimo para layouts sidebar + conteúdo
+
+    margin: calc(var(--espaco) * 2);
+    → Usar variáveis CSS nos cálculos!
+
+    font-size: calc(1rem + 0.5vw);
+    → Versão manual do clamp (cresce com a tela)
+    → Mas sem os limites min/max (use clamp para isso)
+
+    height: calc(100vh - 70px);
+    → Altura total da janela menos a navbar de 70px
+
+    ════════════════════════════════════════════════════
+    FUNÇÃO 3 — min(valor1, valor2) e max(valor1, valor2)
+    ════════════════════════════════════════════════════
+    min() → retorna o MENOR dos valores
+    max() → retorna o MAIOR dos valores
+
+    width: min(800px, 100%);
+    → 800px OU 100%, o que for MENOR
+    → Em telas pequenas: 100% (não passa da borda)
+    → Em telas grandes: 800px (não passa de 800px)
+    → É equivalente ao clássico: max-width: 800px + width: 100%
+
+    font-size: max(14px, 1.2vw);
+    → 14px OU 1.2vw, o que for MAIOR
+    → Garante que o texto NUNCA fique menor que 14px
+
+    padding: min(5%, 40px);
+    → 5% em telas grandes, mas no máximo 40px
+
+    ════════════════════════════════════════════════════
+    UNIDADES RELATIVAS — Comparativo
+    ════════════════════════════════════════════════════
+
+    px  → pixels fixos (não escala)
+    rem → relativo ao font-size do :root (html)
+          Se :root tem 16px, 1rem = 16px, 2rem = 32px
+          ⭐ USE PARA TEXTOS — respeita preferências do usuário
+    em  → relativo ao font-size do ELEMENTO PAI
+          Risco de "cascata": 0.8em dentro de 0.8em = 0.64rem
+          USE PARA espaçamentos DENTRO de componentes
+    vw  → 1% da largura da viewport (janela)
+          100vw = largura total da janela
+          USE PARA tamanhos que devem crescer com a tela
+    vh  → 1% da altura da viewport
+          100vh = altura total da janela
+          USE PARA seções hero de tela cheia
+    %   → relativo ao elemento pai
+          50% de largura = metade do pai
+          USE PARA colunas e layouts fluidos
+    ch  → largura do caractere "0" na fonte atual
+          60ch = largura ideal para texto (leitura confortável)
+          USE PARA max-width de parágrafos
+
+    ════════════════════════════════════════════════════
+    EXERCÍCIO PRÁTICO — Demonstrações
+    ════════════════════════════════════════════════════
+
+    Crie 5 seções demonstrando cada conceito:
+
+    SEÇÃO 1 — Título Fluido com clamp():
+    Crie um <h1> que muda de tamanho suavemente conforme
+    você redimensiona a janela.
+    CSS: font-size: clamp(1.5rem, 5vw, 4rem)
+    DEMO: Redimensione a janela e veja o título crescer/encolher!
+
+    SEÇÃO 2 — Layout com calc():
+    Crie um layout de 2 colunas onde a sidebar tem largura fixa
+    e o conteúdo principal preenche o restante.
+    CSS:
+    .layout-calc { display: flex; }
+    .sidebar-calc { width: 280px; flex-shrink: 0; }
+    .main-calc { width: calc(100% - 280px); }
+    ← Ao invés de flex: 1, usamos calc() explicitamente
+
+    Mostre também 3 "colunas" usando calc:
+    .coluna { width: calc(33.333% - 16px); }
+
+    SEÇÃO 3 — min() e max() na prática:
+    Container que nunca passa de 900px mas usa 100%:
+    .demo-min { width: min(900px, 100% - 40px); margin: 0 auto; }
+    
+    Texto que nunca fica menor que 14px:
+    .texto-max { font-size: max(14px, 1.5vw); }
+
+    SEÇÃO 4 — Padding Fluido com clamp():
+    Uma seção de hero onde o padding vertical cresce com a tela:
+    .hero-fluido {
+      padding: clamp(40px, 10vh, 120px) clamp(16px, 5vw, 80px);
+      background: linear-gradient(135deg, #6c63ff, #4ecdc4);
+      color: white; text-align: center;
+    }
+
+    SEÇÃO 5 — Largura Ideal para Leitura com ch:
+    Crie um artigo longo. Limite a largura com 65ch.
+    .artigo { max-width: 65ch; }
+    → O texto nunca ficará mais largo que 65 caracteres por linha,
+      que é o intervalo ideal para leitura confortável!
+
+    RESULTADO AO REDIMENSIONAR A JANELA:
+    ┌─────────────────────────────┐  ← tela pequena
+    │ Título menor (1.5rem min)   │
+    │ Hero com padding pequeno    │
+    └─────────────────────────────┘
+
+    ┌─────────────────────────────────────────────┐ ← tela grande
+    │    Título maior (até 4rem max)              │
+    │    Hero com padding confortável             │
+    └─────────────────────────────────────────────┘
+
+    💡 Dica: Use o DevTools (F12) para arrastar a borda da janela
+       de demonstração e ver as funções em ação em tempo real!
+       Aba "Computed" mostra o valor calculado atual.
+    ============================================================
+  -->
+
+  <!-- SEU CÓDIGO AQUI -->
+
+</body>
+</html>

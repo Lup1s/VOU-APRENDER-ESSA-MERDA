@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 05 — Cards com Flexbox</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .subtitulo {
+      text-align: center;
+      color: #666;
+      margin-bottom: 40px;
+    }
+
+    /* === CONTAINER DE CARDS === */
+    /* .cards-container { } */
+
+    /* === CARD INDIVIDUAL === */
+    /* .card { } */
+    /* .card:hover { } */
+
+    /* === IMAGEM DO CARD === */
+    /* .card-imagem { } */
+    /* .card-imagem img { } */
+
+    /* === CORPO DO CARD === */
+    /* .card-corpo { } */
+    /* .card-tag { } */
+    /* .card-titulo { } */
+    /* .card-descricao { } */
+
+    /* === RODAPÉ DO CARD === */
+    /* .card-footer { } */
+    /* .card-link { } */
+    /* .card-link:hover { } */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 05 — Grade de Cards com Flexbox
+    Nível: Intermediário
+    Tema: display flex, flex-wrap, flex: 1 1 minmax,
+          gap, :hover, transform, transition, box-shadow
+    ============================================================
+
+    Crie uma GRADE DE CARDS usando Flexbox com quebra de linha.
+    O tema dos cards é livre: filmes, jogos, livros, projetos, etc.
+
+    ESTRUTURA DO CONTAINER:
+    <section class="cards-container">
+      <!-- 6+ cards aqui -->
+    </section>
+
+    ESTRUTURA DE CADA CARD:
+    <article class="card">
+      <div class="card-imagem">
+        <img src="https://picsum.photos/seed/SEED/400/220" alt="Descrição">
+      </div>
+      <div class="card-corpo">
+        <span class="card-tag">Categoria</span>
+        <h3 class="card-titulo">Título do Card</h3>
+        <p class="card-descricao">Descrição breve do item...</p>
+      </div>
+      <div class="card-footer">
+        <a href="#" class="card-link">Ver mais →</a>
+      </div>
+    </article>
+
+    💡 Dica para imagens variadas do Picsum:
+    https://picsum.photos/seed/1/400/220  → imagem 1
+    https://picsum.photos/seed/2/400/220  → imagem 2
+    https://picsum.photos/seed/abc/400/220 → imagem do seed "abc"
+    Cada seed diferente gera uma imagem diferente!
+
+    REQUISITOS CSS:
+
+    .cards-container:
+    - display: flex
+    - flex-wrap: wrap
+    - gap: 24px
+    - max-width: 1200px; margin: 0 auto
+
+    .card:
+    - flex: 1 1 280px  (mínimo 280px, cresce para preencher)
+    - background: white
+    - border-radius: 12px
+    - overflow: hidden  (para a imagem respeitar o border-radius)
+    - box-shadow: sombra suave
+    - transition para o efeito hover
+    - display: flex; flex-direction: column  (para o footer grudar embaixo)
+
+    .card:hover:
+    - transform: translateY(-6px)
+    - box-shadow: sombra maior
+
+    .card-imagem img:
+    - width: 100%; height: 220px; object-fit: cover
+
+    .card-corpo:
+    - padding; flex: 1 (para empurrar o footer para baixo)
+
+    .card-tag:
+    - display inline-block, background colorido, padding, border-radius
+    - font-size pequeno, cor contrastante
+
+    .card-footer:
+    - padding; border-top; display flex; justify-content flex-end
+
+    RESULTADO ESPERADO:
+    ┌──────────┐ ┌──────────┐ ┌──────────┐
+    │  [img]   │ │  [img]   │ │  [img]   │
+    │ [TAG]    │ │ [TAG]    │ │ [TAG]    │
+    │  Título  │ │  Título  │ │  Título  │
+    │  Descr.. │ │  Descr.. │ │  Descr.. │
+    │  Ver →   │ │  Ver →   │ │  Ver →   │
+    └──────────┘ └──────────┘ └──────────┘
+    ↑ Ao hover: card sobe 6px e sombra aumenta
+    ============================================================
+  -->
+
+  <h1>Minha Coleção</h1>
+  <p class="subtitulo">Explore os itens abaixo</p>
+
+  <section class="cards-container">
+    <!-- SEU CÓDIGO AQUI — crie 6+ cards seguindo a estrutura acima -->
+  </section>
+
+</body>
+</html>

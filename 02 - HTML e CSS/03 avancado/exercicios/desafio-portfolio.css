@@ -1,0 +1,146 @@
+/* ============================================================
+   DESAFIO FINAL — Portfólio Profissional Completo
+   desafio-portfolio.css
+   ============================================================ */
+
+/* === 1. RESET & BASE === */
+/* *, *::before, *::after { } */
+/* html { } */
+/* body { } */
+
+/* === 2. VARIÁVEIS — TEMA CLARO === */
+/* :root { */
+  /* --fonte-principal: 'Inter', sans-serif; */
+  /* --cor-fundo: ; */
+  /* --cor-fundo-alt: ; */
+  /* --cor-fundo-card: ; */
+  /* --cor-primaria: ; */
+  /* --cor-texto: ; */
+  /* --cor-texto-fraco: ; */
+  /* --cor-borda: ; */
+  /* --sombra: ; */
+  /* --radius: ; */
+  /* --transicao: ; */
+/* } */
+
+/* === 2b. VARIÁVEIS — TEMA ESCURO === */
+/* [data-theme="dark"] { */
+  /* Redefina aqui */
+/* } */
+/* @media (prefers-color-scheme: dark) { */
+/*   :root:not([data-theme="light"]) { */
+  /* Mesmas variáveis do tema escuro */
+/*   } */
+/* } */
+
+/* === 3. ACESSIBILIDADE === */
+/* .sr-only { } */
+/* .skip-link { } */
+/* .skip-link:focus { } */
+/* *:focus-visible { } */
+
+/* === 4. TIPOGRAFIA === */
+
+/* === 5. LAYOUT === */
+/* .container { } */
+/* .section { } */
+/* .section__titulo { } */
+/* .section__subtitulo { } */
+
+/* === 6. ANIMAÇÕES === */
+/* @keyframes entrar-esquerda { } */
+/* @keyframes entrar-direita { } */
+/* @keyframes entrar-baixo { } */
+/* @keyframes crescer-barra { } */
+/* @keyframes pulsar { } */
+
+/* === 7. COMPONENTES === */
+
+/* Buttons */
+/* .button { } */
+/* .button--primary { } */
+/* .button--outline { } */
+/* .button--ghost { } */
+/* .button--small { } */
+/* .button--large { } */
+/* .button--full { } */
+/* .button:hover { } */
+/* .button:active { } */
+/* .button:focus-visible { } */
+
+/* Tags */
+/* .tag { } */
+
+/* Skill bars */
+/* .skill { } */
+/* .skill__header { } */
+/* .skill__nome { } */
+/* .skill__nivel { } */
+/* .skill__barra { } */
+/* .skill__fill { } */
+
+/* Form */
+/* .form__campo { } */
+/* .form__label { } */
+/* .form__input { } */
+/* .form__input:focus { } */
+/* .form__textarea { } */
+/* .form__obrigatorio { } */
+
+/* === 8. SEÇÕES === */
+
+/* Navbar */
+/* .navbar { } */
+/* .navbar__logo { } */
+/* .navbar__links { } */
+/* .navbar__link { } */
+/* .navbar__link:hover { } */
+/* .navbar__tema-btn { } */
+
+/* Hero */
+/* .hero { } */
+/* .hero__conteudo { } */
+/* .hero__label { } */
+/* .hero__titulo { } */
+/* .hero__cargo { } */
+/* .hero__descricao { } */
+/* .hero__acoes { } */
+/* .hero__links-sociais { } */
+/* .hero__imagem { } */
+/* .hero__avatar { } */
+/* .hero__avatar-emoji { } */
+
+/* Projetos */
+/* .projetos__grid { } */
+/* .projeto-card { } */
+/* .projeto-card--destaque { } */
+/* .projeto-card__imagem { } */
+/* .projeto-card__overlay { } */
+/* .projeto-card:hover .projeto-card__overlay { } */
+/* .projeto-card__info { } */
+/* .projeto-card__tags { } */
+/* .projeto-card__titulo { } */
+/* .projeto-card__descricao { } */
+/* .projeto-card__acoes { } */
+
+/* Habilidades */
+/* .habilidades__grid { } */
+/* .habilidade-grupo { } */
+
+/* Contato */
+/* .contato__form { } */
+
+/* Footer */
+/* .footer { } */
+
+/* === 9. MEDIA QUERIES (mobile-first) === */
+
+/* @media (min-width: 768px) { */
+  /* tablet+ */
+/* } */
+
+/* @media (min-width: 1024px) { */
+  /* desktop+ */
+/* } */
+
+/* SEU CSS COMPLETO ABAIXO: */

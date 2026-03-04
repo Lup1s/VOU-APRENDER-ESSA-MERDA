@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercício 03 — Formulário de Cadastro</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      margin-bottom: 8px;
+    }
+
+    .subtitulo {
+      color: #666;
+      margin-bottom: 32px;
+    }
+
+    /* SEU CSS AQUI: */
+
+    /* Container de cada campo */
+    /* .campo { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; } */
+
+    /* Label */
+    /* label { } */
+
+    /* Inputs, textarea, select */
+    /* input[type="text"], input[type="email"], input[type="password"],
+       input[type="date"], textarea, select { } */
+
+    /* Estado :focus */
+    /* input:focus, textarea:focus, select:focus { } */
+
+    /* Grupo de radio/checkbox */
+    /* .grupo-opcoes { } */
+    /* .opcao { } */
+
+    /* Botões */
+    /* .btn-enviar { } */
+    /* .btn-limpar { } */
+    /* .grupo-botoes { } */
+  </style>
+</head>
+<body>
+
+  <!--
+    ============================================================
+    EXERCÍCIO 03 — Formulário de Cadastro
+    Nível: Intermediário
+    Tema: form, input (tipos variados), label, select,
+          textarea, radio, checkbox, required, :focus
+    ============================================================
+
+    Crie um formulário de CADASTRO completo para um site fictício.
+    Todos os campos devem ter <label> associado via for/id.
+
+    CAMPOS OBRIGATÓRIOS:
+
+    1. Nome completo (type="text", required, minlength="3")
+    2. E-mail (type="email", required)
+    3. Senha (type="password", required, minlength="8")
+    4. Confirmar senha (type="password", required)
+    5. Data de nascimento (type="date")
+    6. Gênero (radio buttons — pelo menos 3 opções incluindo "Prefiro não informar")
+    7. Interesses (checkboxes — pelo menos 4 opções)
+    8. Estado (select com <optgroup> agrupando regiões)
+    9. Bio/Sobre você (textarea, rows="4", maxlength="300")
+    10. Botões: "Criar Conta" (type="submit") + "Limpar" (type="reset")
+
+    ESTRUTURA DE CADA CAMPO:
+    <div class="campo">
+      <label for="nome">Nome completo:</label>
+      <input type="text" id="nome" name="nome" required placeholder="Ex: João Silva">
+    </div>
+
+    ESTRUTURA DO GRUPO RADIO/CHECKBOX:
+    <div class="campo">
+      <label>Gênero:</label>
+      <div class="grupo-opcoes">
+        <label class="opcao">
+          <input type="radio" name="genero" value="M"> Masculino
+        </label>
+        <label class="opcao">
+          <input type="radio" name="genero" value="F"> Feminino
+        </label>
+        ...
+      </div>
+    </div>
+
+    REQUISITOS CSS:
+    - .campo: flex-direction column, gap 6px, margin-bottom 20px
+    - Inputs/textarea/select: padding, border 2px solid #ddd,
+      border-radius 6px, width 100%, font: inherit
+    - :focus: border-color #1a73e8, outline none
+    - .grupo-botoes: display flex, gap, justify-content flex-end
+    - .btn-enviar: azul, branco, cursor pointer, hover mais escuro
+    - .btn-limpar: cinza, cursor pointer
+
+    RESULTADO ESPERADO:
+    ┌──────────────────────────────────────┐
+    │  Criar Conta          ← h1           │
+    │  Preencha seus dados  ← subtitulo    │
+    │                                      │
+    │  Nome completo:                      │
+    │  [_____________________________]     │
+    │                                      │
+    │  E-mail:                             │
+    │  [_____________________________]     │
+    │  ...                                 │
+    │                                      │
+    │  Gênero:                             │
+    │  ○ Masculino  ○ Feminino  ○ Outro    │
+    │                                      │
+    │  Interesses:                         │
+    │  ☑ Tecnologia  ☐ Esportes            │
+    │  ☐ Música      ☑ Jogos               │
+    │                                      │
+    │         [Limpar] [Criar Conta]       │
+    └──────────────────────────────────────┘
+    ============================================================
+  -->
+
+  <div class="container">
+    <h1>Criar Conta</h1>
+    <p class="subtitulo">Preencha seus dados para se cadastrar.</p>
+
+    <form action="#" method="POST">
+      <!-- SEU CÓDIGO AQUI -->
+    </form>
+  </div>
+
+</body>
+</html>
